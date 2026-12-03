@@ -225,14 +225,13 @@
     onSee(document.querySelector('.mix'),typeAll,{threshold:.3});
   })();
 
-  /* 02 · Cómo te eligen: lo de siempre aparece fila a fila (la misma foto de una ceja antes y después, la misma nota, la misma frase),
-     se apaga y le cae el sello; delante entra la marca de Bela, que va pasando portada, mensaje y método */
+  /* 02 · Cómo te eligen: los estudios de siempre, en los bordes, se apagan y, en medio, la marca de Bela: portada, mensaje y método se turnan */
   (function(){
     var el=document.querySelector('.eleg');if(!el)return;
-    var IM=[].slice.call(el.querySelectorAll('.bb-d img')),KS=[].slice.call(el.querySelectorAll('.bb-k i')),k=0,tm=0;
-    function tick(){k=(k+1)%IM.length;IM.forEach(function(m,i){m.classList.toggle('on',i===k);});KS.forEach(function(l,i){l.classList.toggle('on',i===k);});tm=setTimeout(tick,3400);}
+    var T=[].slice.call(el.querySelectorAll('.tile')),L=[].slice.call(document.querySelectorAll('.same-k .dk-l i')),k=0,tm=0;
+    function tick(){k=(k+1)%3;T.forEach(function(t,i){t.className='tile p'+((i-k+3)%3);});L.forEach(function(l,i){l.classList.toggle('on',i===k);});tm=setTimeout(tick,3400);}
     if(reduce||!IO){el.classList.remove('wait');el.classList.add('e-dim','e-brand');return;}
-    onSee(el,function(){el.classList.remove('wait');setTimeout(function(){el.classList.add('e-dim');},1250);setTimeout(function(){el.classList.add('e-brand');},1900);},{threshold:.4});
+    onSee(el,function(){el.classList.remove('wait');setTimeout(function(){el.classList.add('e-dim');},1100);setTimeout(function(){el.classList.add('e-brand');},1500);},{threshold:.4});
     whileSeen(el,function(v){clearTimeout(tm);if(v)tm=setTimeout(tick,4600);},{threshold:.4});
   })();
 
