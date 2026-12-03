@@ -31,7 +31,7 @@ FAQ = [
  ('¿Trabajáis fuera de Valencia?',
   'Sí. Trabajamos en remoto con estudios de toda España. Tenemos proyectos en Valencia, Mallorca y Huesca.'),
  ('¿Cuánto cuesta?',
-  'Depende de lo que ya tengas y de por dónde empecemos. Por eso lo primero es el diagnóstico, que es gratis: te decimos qué haríamos y cuánto cuesta antes de que decidas nada.'),
+  'Depende de lo que ya tengas y de por dónde empecemos. Por eso lo primero es la valoración inicial, que es gratis: te decimos dónde están tus huecos, qué haríamos y cuánto cuesta antes de que decidas nada.'),
 ]
 
 I = {
@@ -39,7 +39,27 @@ I = {
  'DOT': '<svg class="dot" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.4" fill="none" stroke="currentColor" stroke-width="1"/><path d="M5 .6a4.4 4.4 0 0 1 0 8.8z" fill="currentColor"/></svg>',
  'SP': '<path d="M0-10C.9-2.6 2.6-.9 10 0 2.6.9.9 2.6 0 10-.9 2.6-2.6.9-10 0-2.6-.9-.9-2.6 0-10Z"/>',
  'STAR': '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .8l1.2 3.9L11.2 6 7.2 7.3 6 11.2 4.8 7.3.8 6l4-1.3z"/></svg>',
+ # Lo que ganas: una línea que suena, se calma y acaba en el medio punto de la marca (JS la hace sonar al verla)
+ 'CALM': '<svg class="calm" viewBox="0 0 132 20" aria-hidden="true"><path d="M0 10H116"/><g transform="translate(125 10)"><circle r="5"/><path d="M0-5a5 5 0 0 1 0 10z"/></g></svg>',
 }
+# Iconos a línea (24 px), con currentColor
+def ico(d, cls='ico'):
+    return '<svg class="%s" viewBox="0 0 24 24" aria-hidden="true">%s</svg>' % (cls, d)
+I.update({
+ 'I_IG': ico('<rect x="3.3" y="3.3" width="17.4" height="17.4" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle class="f" cx="17.2" cy="6.8" r="1"/>'),
+ 'I_G': '<svg class="ico fl" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>',
+ 'I_AI': ico('<path d="M10.5 3.5c.6 4.4 2.3 6.1 6.7 6.7-4.4.6-6.1 2.3-6.7 6.7-.6-4.4-2.3-6.1-6.7-6.7 4.4-.6 6.1-2.3 6.7-6.7z"/><path d="M18 14.6c.3 2 1 2.7 3 3-2 .3-2.7 1-3 3-.3-2-1-2.7-3-3 2-.3 2.7-1 3-3z"/>'),
+ 'I_FIND': ico('<circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.1 15.1l5.2 5.2"/>'),
+ 'I_HEART': ico('<path d="M12 19.6s-7.6-4.5-7.6-10.1A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.6 2.5c0 5.6-7.6 10.1-7.6 10.1z"/>'),
+ 'I_CHAT': ico('<path d="M20 11.6c0 3.9-3.6 7-8 7-1.2 0-2.4-.2-3.4-.7L4.2 19.1l1.3-3.5c-.9-1.1-1.5-2.5-1.5-4 0-3.9 3.6-7 8-7s8 3.1 8 7z"/>'),
+ 'I_CAL': ico('<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9.2 14.9l2 2 3.8-3.9"/>'),
+ 'I_BACK': ico('<path d="M5.2 11.2a6.9 6.9 0 0 1 12.2-3.9l1.4 1.6"/><path d="M18.8 4.6v4.3h-4.3"/><path d="M18.8 12.8a6.9 6.9 0 0 1-12.2 3.9l-1.4-1.6"/><path d="M5.2 19.4v-4.3h4.3"/>'),
+ 'I_DATA': ico('<path d="M4 19.5h16"/><path d="M5.5 15.5l4-4.6 3.4 2.8 5.2-6"/><circle cx="18.1" cy="7.7" r="1.3"/>'),
+ 'I_MAIL': ico('<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7.2l7.5 5.6 7.5-5.6"/>'),
+ 'I_BELL': ico('<path d="M6.5 16.5v-5.2a5.5 5.5 0 0 1 11 0v5.2l1.5 1.7H5z"/><path d="M10.2 20.6a1.9 1.9 0 0 0 3.6 0"/>'),
+ 'I_LINK': ico('<circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8.2 10.9l7.6-3.8M8.2 13.1l7.6 3.8"/>'),
+ 'I_LOCK': ico('<rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>'),
+})
 
 css = open(os.path.join(B, 'beauty.css')).read()
 
@@ -61,7 +81,7 @@ ld = {"@context": "https://schema.org", "@graph": [
    "description": DESC, "url": URL, "provider": {"@id": "https://silenceclub.es/#silenceclub"},
    "areaServed": {"@type": "Country", "name": "España"},
    "audience": {"@type": "BusinessAudience", "name": "Micropigmentadoras, artistas PMU y estudios de belleza"},
-   "offers": {"@type": "Offer", "name": "Diagnóstico digital de tu estudio", "price": "0", "priceCurrency": "EUR"}},
+   "offers": {"@type": "Offer", "name": "Valoración inicial de tu estudio", "price": "0", "priceCurrency": "EUR"}},
   {"@type": "FAQPage", "@id": URL + "#dudas", "mainEntity": [
     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]},
   {"@type": "BreadcrumbList", "itemListElement": [
