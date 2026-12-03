@@ -78,6 +78,8 @@ nav ul a.cta{color:var(--tinta);border-bottom:1px solid var(--tinta);padding-bot
 .hero .role em{color:var(--ac);opacity:1}
 .hero .pitch{grid-column:7/span 6;max-width:34em;margin-top:14px}
 .hero .pitch .hook{font-size:clamp(23px,2.3vw,31px);font-weight:450;line-height:1.26;letter-spacing:-.018em;color:var(--tinta);text-wrap:pretty}
+.hook-2{display:block;margin-top:.35em}
+.nw{white-space:nowrap}
 .hand{position:relative;white-space:nowrap}
 .hand svg{position:absolute;left:-2%;bottom:-.3em;width:104%;height:.48em;overflow:visible;pointer-events:none;fill:var(--ac);opacity:.9;clip-path:inset(0 100% 0 0);animation:hand .85s cubic-bezier(.6,0,.3,1) 1.5s forwards}
 @keyframes hand{to{clip-path:inset(0 0 0 0)}}

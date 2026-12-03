@@ -14,11 +14,11 @@ home = [l.strip() for l in open(HOME).read().split('\n')]
 scdefs = next(l for l in home if l.startswith('<svg class="sc-defs"'))
 
 TITLE = 'Negocio digital para estudios de micropigmentación · Silence Club'
-DESC = ('Entornos digitales para estudios de micropigmentación: clientas desde Google e IA, '
+DESC = ('Negocio digital para micropigmentadoras y estudios de cejas: clientas desde Google e IA, '
         'un chat que resuelve dudas, citas con señal y datos. Caso real: Bela.')
 URL = 'https://silenceclub.es/beauty/'
-OG = 'https://silenceclub.es/img/og-beauty-2026.jpg'
-OG_ALT = 'Silence Club Beauty. Construimos entornos digitales para tu ecosistema de micropigmentación.'
+OG = 'https://silenceclub.es/img/og-beauty-negocio.jpg'
+OG_ALT = 'Silence Club Beauty. Construimos tu negocio digital de micropigmentación.'
 
 # Dudas: viven en el chat de Silence (con la voz de Jorge). La franja "Dudas" enseña las preguntas y abre el chat en cada una
 FAQ = [
