@@ -37,6 +37,7 @@ Concepto de marca: *"Primero, silencio."* Escuchar antes de proponer. La **líne
 - Volver atrás: Cloudflare → silenceclub → Implementaciones → ⋯ → Revertir.
 
 ### Lo último que pasó a `main` (del más reciente al más antiguo)
+000000. Misma rama (3 dic 2026, "a main"): recupera el pie de `/beauty/` (se borró el `<` de `<footer>` al mover el formulario) con la frase nueva "Negocio digital para estudios de cejas y micropigmentación". La compilación de Cloudflare se quedó colgada (más de 15 min "en curso"; Jorge la canceló) y se relanzó con este commit.
 00000. Misma rama (3 dic 2026, "súbelo a main"): en `/beauty/`, el formulario pasa a la valoración inicial y aparece pregunta a pregunta; fuera la sección de contacto aparte.
 0000. Rama `claude/vibrant-meitner-xnlgbv` (3 dic 2026, "Súbelo a main"): la landing **`/beauty/`** entera (ver "Landing Beauty"), su imagen para redes `og-beauty-negocio.jpg` y `/beauty/` en `sitemap.xml`. Jorge confirmó antes de subir que tiene el permiso de las hermanas de Bela y los derechos de imagen. La home no cambia y no enlaza a `/beauty/`.
 000. Rama `claude/carga-ligera` (Jorge notaba problemas de carga): las animaciones CSS se pausan fuera de pantalla (`.zz`, puesto por un `IntersectionObserver` sobre `main>section`, `article.area` y `.pj`, margen 120 px). Había ~40 animaciones infinitas corriendo siempre; en móvil simulado (CPU ×4) la CPU bajó del 82 % al 38 % en el hero y del 56 % al 12 % al final. Además, 12 px más de aire sobre "01 Aquí empieza todo" (margen superior de `.score`).
