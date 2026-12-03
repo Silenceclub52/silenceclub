@@ -26,7 +26,10 @@ Concepto de marca: *"Primero, silencio."* Escuchar antes de proponer. La **líne
 - Rama `main` → producción (`silenceclub.es`). Comando: `npx wrangler deploy`.
 - Cualquier otra rama → versión de prueba automática (`npx wrangler preview`):
   `https://<rama-con-guiones>-silenceclub.floral-snowflake-c31a.workers.dev/`
-- Última rama de trabajo: `claude/carga-ligera` (= `main`, 24 oct 2026) →
+- Rama en curso (sin pasar a `main`): `claude/vibrant-meitner-xnlgbv` (3 dic 2026, landing nueva `/beauty/`, ver "Landing Beauty") →
+  https://claude-vibrant-meitner-xnlgbv-silenceclub.floral-snowflake-c31a.workers.dev/beauty/
+  Un chat nuevo que siga con la landing parte de esta rama, no de `main`.
+- Última rama de trabajo ya en `main`: `claude/carga-ligera` (= `main`, 24 oct 2026) →
   https://claude-carga-ligera-silenceclub.floral-snowflake-c31a.workers.dev/
   Como ya está todo en `main`, un chat nuevo puede crear su rama desde `main`. (La remodelación de octubre 2026 se hizo en `claude/gracious-bohr-x2jrp1`.)
   Antes de empezar una rama nueva, partir de la última rama de trabajo si aún no está en `main`, no de `main`: así se perdió el menú una vez.
@@ -58,11 +61,14 @@ public/
   index.html       # toda la web en un solo archivo (CSS y JS en línea)
   _headers         # X-Robots-Tag: noindex en *.workers.dev
   favicon.svg, favicon.ico, apple-touch-icon.png, icon-192.png, icon-512.png, site.webmanifest   # favicon: la línea de sonido (ruido violeta → calma) y el punto a medias, sobre negro #0B0A0C
-  robots.txt, sitemap.xml
+  robots.txt, sitemap.xml   # sitemap con / y /beauty/
+  beauty/index.html  # landing para micropigmentadoras (GENERADA: no editar a mano, ver tools/beauty)
+  img/beauty/      # capturas de la web de Bela en móvil (bela-google, bela-marca, bela-chat, bela-metodo) y su monograma bela-b.svg
   img/logos/       # siluetas de marcas (sounds, condado, marina, amok, sonora, marchica, bigroom, aramon, bela)
   img/antes/       # el "antes" de cada caso: amok-antes, marina-antes, condado-antes (web noventera inventada)
   img/vid/         # piezas de los vídeos en tablet de Condado y Bela (ver "Casos"): capturas reales a 820x1180 (2x) y el vídeo del hero de Condado
-  img/             # jorge.webp, jorge-alt.webp, marina-3d.webp, amok-mapa.webp, og-silenceclub-2026.jpg (1200x630, imagen para redes), silenceclub-logo.png (logo en tinta #1C1E2A sobre transparente, 732x202: lo usa la pantalla de acceso de Cloudflare del área de clientes; tiene que estar en un sitio público)
+  img/             # jorge.webp, jorge-alt.webp, marina-3d.webp, amok-mapa.webp, og-silenceclub-2026.jpg (1200x630, imagen para redes), og-beauty-2026.jpg (la de /beauty/), silenceclub-logo.png (logo en tinta #1C1E2A sobre transparente, 732x202: lo usa la pantalla de acceso de Cloudflare del área de clientes; tiene que estar en un sitio público)
+tools/beauty/      # fuentes de la landing /beauty/: build.py, beauty.css, body.html, beauty.js (no se publica)
 ```
 Solo se publica `public/`. No meter nada sensible ahí.
 
@@ -121,6 +127,19 @@ Solo se publica `public/`. No meter nada sensible ahí.
   - Pendiente de decisión de Jorge: si la barra debe ser más transparente (65–70 %) para que se note más el cristal.
 - Retrato sin filtros ni capa melocotón (se quitó a petición de Jorge). La "J" sobre la foto lleva el medio punto del mismo color que la letra (antes melocotón), como en el logo.
 
+## Landing Beauty (`public/beauty/`, rama `claude/vibrant-meitner-xnlgbv`, sin pasar a `main`)
+Página para micropigmentadoras / PMU artists y estudios de belleza. Mantra (Jorge): **"Construimos entornos digitales para tu ecosistema de micropigmentación."** Silence es la base digital 360º del estudio ("somos ese Fourvenues, un poco"): que te encuentren, que te elijan, que resuelvan sus dudas, que reserven pagando señal, que vuelvan y que lo midas, todo a su nombre. Lenguaje sencillo, muy visual, con la estética de la home y **Bela como caso real en cada bloque** ("En Bela: …").
+- **Se genera**: editar `tools/beauty/` y ejecutar `python3 tools/beauty/build.py` (escribe `public/beauty/index.html`). Nunca editar el HTML generado: se pierde en la siguiente generación.
+  - `beauty.css`: las reglas oscuras se escriben una sola vez entre `/*@DARK … @DARK*/` (y `/*@DARKM … @DARKM*/` para ≤900 px) con `:R` como prefijo; el script las pone en los dos sitios que exige el modo oscuro.
+  - `build.py`: título, descripción, imagen para redes y JSON-LD (`ProfessionalService`, `Service` con el diagnóstico gratis como `Offer` a 0 €, `FAQPage`, `BreadcrumbList`). Las **dudas** están en una sola lista (`FAQ`) que alimenta a la vez el HTML y el JSON-LD.
+  - El logo (`sc-defs`) y el selector claro/oscuro se copian de la home al generar: si cambian allí, volver a generar.
+- Paleta propia (beauty): acento vino `--ac` `#9B2D4E` (oscuro `#EBA3B6`), `--ac2` `#D27D86`, banda de Bela en burdeos `--bur` `#2A0309`; el violeta de Silence se reserva para el diagnóstico y "Silence te lo da." Nav con el logo y "beauty" en cursiva (`.vert`).
+- Secciones (en orden): hero (H1 = mantra con *micropigmentación* en degradado con brillo y purpurina; línea de sonido; "Ya tienes la técnica. ¿Y ahora qué?" + tres perfiles que iluminan su tarjeta en "Para ti"; chat de Silence con 4 preguntas → solución; botones y "Caso real: Bela Brow Studio") · pausa "Saber micropigmentar no llena la agenda." · `#ahora-que` (lo que ya tienes / lo que nadie te enseña, enlaces a 01–06) · `#ecosistema` (anillo 360º "Tu estudio" con los 6 nodos y "Sin depender de nadie") · `#captacion` 01 (canales como líneas de sonido: cuanto más competencia, más ruido; Instagram vs Google, Maps, IA, anuncios y recomendación) · `#marca` 02 (seis estudios iguales que se apagan y Bela delante; "¿Qué te hace diferente? ¿Por qué una clienta te elige a ti…? ¿A quién te diriges?") · pausa "No es solo marketing. Es cómo funciona tu estudio." · `#chat` 03 (**demo viva del chat de Bela** con su árbol y textos reales resumidos; un dedo lo usa solo hasta que la visitante lo toca; a la derecha, lo que llega a WhatsApp) · `#reservas` 04 (reserva con señal, ejemplo) · `#vuelven` 05 (la línea del año: cita, reseña, repaso, otro tratamiento, mantenimiento) · `#datos` 06 (panel oscuro como el de Marchica; "¿Te haces Excels? ¿Le preguntas a una IA y luego a otra? Silence te lo da.") · `#bela` (banda burdeos: 3 móviles con capturas reales y lo hecho por módulo; "Visitar belabrowstudio.com ↗") · `#diferencia` (ni curso, ni app/marketplace, ni agencia de redes; "No vamos a…") · `#para-ti` (3 buyer personas: recién formada, con experiencia y agenda irregular, estudio consolidado) · `#diagnostico` (el diagnóstico de la home adaptado: Marca, Captación, Reservas, Medición; Free) · `#dudas` (7) · `#contacto` (formulario en tres toques como el chat de Bela: momento, frenos, nombre/ciudad → mensaje escrito → WhatsApp 685 77 55 81 o email) · pie. En móvil, cápsula fija "Quiero mi diagnóstico · Free" (`.dock`).
+- **Qué es real y qué es ejemplo** (no inventar datos de clientes): de Bela solo se cuenta lo hecho y comprobable en su repo (landings por tratamiento, chat con 21 dudas en 3 tratamientos, Booksy por el canal web sin Booksy Boost, medición propia sin cookies con panel cada mañana, identidad "Cejas de autor."). **Sin cifras de Bela.** La reserva con señal (50 €), el panel y el diagnóstico llevan la etiqueta "Ejemplo". Bela usa Booksy: la agenda y la pasarela propias se ofrecen como paso siguiente, no como algo hecho en Bela. El chat "no es un robot con IA": responde lo que se le ha enseñado.
+- Fotos de Bela: solo capturas de su web sin modelos (los derechos de imagen de las modelos y la ilustración del pie siguen pendientes en Bela).
+- Competencia estudiada (dic 2026): cursos y mentorías para "micropigmentadora que vende" (Hotmart, plantillas de reels), marketplaces (Treatwell: comisión por clienta nueva) y agendas tipo Booksy/Fresha, agencias de redes. Diferencia: base digital propia del estudio, medida, sin depender de un canal ni de una plataforma.
+- No está enlazada desde la home (decisión pendiente de Jorge).
+
 ## Área de clientes (repo privado `Silenceclub52/silenceclub-clientes`, activa en `clientes.silenceclub.es`)
 - Subdominio `clientes.silenceclub.es/<cliente>/` con login por email (Cloudflare Access, código de un solo uso, gratis hasta 50 usuarios). Jorge descartó `/club`, `/login` y `/user`, y luego la ruta `silenceclub.es/clientes` en favor del subdominio.
 - **Nunca en este repositorio** (es público y sus ramas generan vistas previas sin protección). Va en un repo privado aparte (`silenceclub-clientes`) y un Worker propio con dominio personalizado `clientes.silenceclub.es`, sin `workers.dev` ni vistas previas.
@@ -135,6 +154,7 @@ Solo se publica `public/`. No meter nada sensible ahí.
 7. Decidir si se quita la cápsula de recorrido de abajo (`.tour`) ahora que hay hamburguesa (Claude recomienda quitarla).
 4. Cuando Jorge tenga importe: sustituir el "··· €" del seguimiento.
 8. Fitz: quitado de la web; volver a ponerlo cuando haya logo, qué se hizo e imagen.
+14. Landing `/beauty/`: Jorge revisa la vista previa; confirmar el WhatsApp (685 77 55 81), los ejemplos (señal de 50 €, panel, diagnóstico) y si se enlaza desde la home. Al pasar a `main`: enviar el sitemap en Search Console y forzar la relectura de la imagen para redes.
 13. Formulario de contacto: hoy abre el correo del visitante. Si Jorge quiere que llegue sin abrir el correo, hace falta un servicio de envío (p. ej. Formspree o un Worker con Resend), con su cuenta.
 9. Precios "desde ··· €" de cada caso: Jorge aún no ha dado importes.
 10. Ejemplos del panel de Marchica (Acciones / Aprendizajes) inventados: cambiarlos por reales cuando Jorge los tenga.
