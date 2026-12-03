@@ -14,8 +14,8 @@ home = [l.strip() for l in open(HOME).read().split('\n')]
 scdefs = next(l for l in home if l.startswith('<svg class="sc-defs"'))
 
 TITLE = 'Negocio digital para estudios de micropigmentación · Silence Club'
-DESC = ('Negocio digital para micropigmentadoras y estudios de cejas: clientas desde Google e IA, '
-        'un chat que resuelve dudas, citas con señal y datos. Caso real: Bela.')
+DESC = ('Marketing digital para estudios de cejas y micropigmentación: web, marca, clientas desde Google e IA, '
+        'chat de dudas y reservas con señal. Caso real: Bela.')
 URL = 'https://silenceclub.es/beauty/'
 OG = 'https://silenceclub.es/img/og-beauty-negocio.jpg'
 OG_ALT = 'Silence Club Beauty. Construimos tu negocio digital de micropigmentación.'
@@ -85,7 +85,7 @@ ld = {"@context": "https://schema.org", "@graph": [
   {"@type": "ProfessionalService", "@id": "https://silenceclub.es/#silenceclub", "name": "Silence Club", "url": "https://silenceclub.es/",
    "email": "info@silenceclub.es", "telephone": "+34685775581", "logo": "https://silenceclub.es/icon-512.png", "slogan": "Primero, silencio."},
   {"@type": "Service", "@id": URL + "#servicio", "name": "Negocio digital para estudios de micropigmentación",
-   "serviceType": "Web, captación, chat de dudas, reservas con señal, fidelización y medición para estudios de belleza y micropigmentación",
+   "serviceType": "Marketing digital, web, captación, chat de dudas, reservas con señal, fidelización y medición para estudios de cejas y micropigmentación",
    "description": DESC, "url": URL, "provider": {"@id": "https://silenceclub.es/#silenceclub"},
    "areaServed": {"@type": "Country", "name": "España"},
    "audience": {"@type": "BusinessAudience", "name": "Micropigmentadoras, artistas PMU y estudios de belleza"},
