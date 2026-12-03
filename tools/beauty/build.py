@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Monta public/beauty/index.html a partir de beauty.css, body.html y beauty.js (uso: python3 tools/beauty/build.py).
-- Duplica las reglas oscuras (/*@DARK ... @DARK*/) en los dos sitios que pide CLAUDE.md.
+- Solo versión de día (sin modo oscuro ni selector).
 - Las dudas salen de una sola lista: el HTML visible y el JSON-LD FAQPage son idénticos."""
 import json, re, html, os
 B = os.path.dirname(os.path.abspath(__file__))
@@ -8,10 +8,9 @@ ROOT = os.path.dirname(os.path.dirname(B))
 OUT = os.path.join(ROOT, 'public/beauty/index.html')
 HOME = os.path.join(ROOT, 'public/index.html')
 
-# El logo (letras vectorizadas) y el selector claro/oscuro salen de la home: así no hay dos copias que mantener
+# El logo (letras vectorizadas) sale de la home: así no hay dos copias que mantener
 home = [l.strip() for l in open(HOME).read().split('\n')]
 scdefs = next(l for l in home if l.startswith('<svg class="sc-defs"'))
-theme = next(l for l in home if l.startswith('<span class="sc-theme"'))
 
 TITLE = 'Negocio digital para estudios de micropigmentación · Silence Club'
 DESC = ('Entornos digitales para estudios de micropigmentación: clientas desde Google e IA, '
@@ -43,22 +42,10 @@ I = {
 }
 
 css = open(os.path.join(B, 'beauty.css')).read()
-def dark(m, wrap_media, wrap_plain):
-    rules = m.group(1).strip()
-    a = rules.replace(':R', ':root:not([data-theme=light])')
-    b = rules.replace(':R', ':root[data-theme=dark]')
-    ind = lambda s: '\n'.join('  ' + l for l in s.split('\n'))
-    out = wrap_media + '{\n' + ind(a) + '\n}\n'
-    out += (wrap_plain + '{\n' + ind(b) + '\n}\n') if wrap_plain else b + '\n'
-    return out
-css = re.sub(r'/\*@DARK\n(.*?)@DARK\*/', lambda m: '/* Modo oscuro: sigue al sistema salvo que el selector fuerce uno (data-theme en <html>). Cada regla, dos veces */\n'
-             + dark(m, '@media (prefers-color-scheme:dark)', None), css, flags=re.S)
-css = re.sub(r'/\*@DARKM\n(.*?)@DARKM\*/', lambda m: dark(m, '@media (prefers-color-scheme:dark) and (max-width:900px)', '@media (max-width:900px)'), css, flags=re.S)
-assert ':R' not in css
 
 body = open(os.path.join(B, 'body.html')).read()
 faq_html = '\n'.join('      <details><summary>%s<i aria-hidden="true"></i></summary><p>%s</p></details>' % (html.escape(q, False), html.escape(a, False)) for q, a in FAQ)
-body = body.replace('{{SCDEFS}}', scdefs).replace('{{THEME}}', theme).replace('{{FAQ}}', faq_html)
+body = body.replace('{{SCDEFS}}', scdefs).replace('{{FAQ}}', faq_html)
 for k, v in I.items():
     body = body.replace('{{%s}}' % k, v)
 left = re.findall(r'\{\{\w+\}\}', body)
@@ -86,12 +73,9 @@ head = '''<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#F4F0ED" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#100B0E" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#F4F0ED">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>/* Modo elegido con el selector ("modo|modo del sistema al elegirlo"): vale mientras el sistema no cambie */
-try{var t=(localStorage.getItem('sc-theme')||'').split('|'),s=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-if((t[0]==='light'||t[0]==='dark')&&t[1]===s)document.documentElement.setAttribute('data-theme',t[0]);else localStorage.removeItem('sc-theme');}catch(e){}</script>
 <title>%(t)s</title>
 <meta name="description" content="%(d)s">
 <meta name="author" content="Jorge · Silence Club">
