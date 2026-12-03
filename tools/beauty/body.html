@@ -12,7 +12,7 @@
       <li><a href="#captacion">Lo que te frena</a></li>
       <li><a href="#ecosistema">Ecosistema 360º</a></li>
       <li><a href="#bela">Caso Bela</a></li>
-      <li><a href="#contacto" class="cta">Hablemos</a></li>
+      <li><a href="#valoracion" class="cta">Hablemos</a></li>
     </ul>
     <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mmenu"><svg viewBox="0 0 22 14" aria-hidden="true"><path class="l1" d="M1 2H21"/><path class="l2" d="M1 7H21"/><path class="l3" d="M1 12H21"/></svg></button>
     </div>
@@ -22,8 +22,7 @@
       <li><a href="#captacion">Lo que te frena</a></li>
       <li><a href="#ecosistema">Ecosistema 360º</a></li>
       <li><a href="#bela">Caso Bela</a></li>
-      <li><a href="#valoracion">Valoración gratis</a></li>
-      <li><a href="#contacto" class="cta">Hablemos</a></li>
+      <li><a href="#valoracion" class="cta">Hablemos</a></li>
     </ul>
   </div>
 </nav>
@@ -269,8 +268,41 @@
     <div class="svc-l">
       <p class="eyebrow">{{HD}}Valoración inicial · Gratis</p>
       <h2 class="h2">Empezamos por ver dónde estás.</h2>
-      <p class="lead">Repaso contigo las seis partes de tu negocio digital. Te digo qué funciona, qué falta y por dónde empezar.</p>
-      <p class="lead s">Sin coste, y aunque luego no trabajemos juntos.</p>
+      <p class="lead">Repaso contigo las seis partes de tu negocio digital y te digo por dónde empezar. Sin coste, y aunque luego no trabajemos juntos.</p>
+    <form class="qf" id="contacto" action="mailto:info@silenceclub.es" method="post" enctype="text/plain">
+        <fieldset>
+          <legend><b>1</b>¿En qué momento estás?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="st" value="0"><span>Recién formada</span></label>
+            <label class="opt"><input type="radio" name="st" value="1"><span>Con experiencia y agenda irregular</span></label>
+            <label class="opt"><input type="radio" name="st" value="2"><span>Estudio consolidado</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="qf-s">
+          <legend><b>2</b>¿Qué te frena ahora? <small>Puedes elegir varias</small></legend>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" name="fr" value="0"><span>Si no publico, no me reservan</span></label>
+            <label class="opt"><input type="checkbox" name="fr" value="1"><span>Solo me eligen por el precio</span></label>
+            <label class="opt"><input type="checkbox" name="fr" value="2"><span>Contesto WhatsApp todo el día</span></label>
+            <label class="opt"><input type="checkbox" name="fr" value="3"><span>Reservan y no vienen</span></label>
+            <label class="opt"><input type="checkbox" name="fr" value="4"><span>Vienen una vez y no vuelven</span></label>
+            <label class="opt"><input type="checkbox" name="fr" value="5"><span>No sé qué me funciona</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="qf-s">
+          <legend><b>3</b>¿Quién eres?</legend>
+          <div class="qf-f">
+            <input type="text" name="nombre" autocomplete="name" placeholder="Tu nombre y tu estudio" aria-label="Tu nombre y tu estudio">
+            <input type="text" name="ciudad" autocomplete="address-level2" placeholder="Ciudad" aria-label="Ciudad">
+          </div>
+        </fieldset>
+        <div class="qf-s qf-end"><div class="qf-pv" aria-live="polite"><p>Tu mensaje</p><p class="qf-msg"></p></div>
+        <div class="qf-go">
+          <a class="btn solid" id="qf-wa" href="https://wa.me/34685775581" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 12.4c-.3-.1-1.7-.8-1.9-.9s-.5-.1-.6.1-.7.9-.9 1.1-.3.2-.6.1a7.6 7.6 0 0 1-3.8-3.3c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.9-2c-.2-.5-.4-.5-.6-.5h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg>Enviar por WhatsApp</a>
+          <a class="btn ghost" id="qf-em" href="mailto:info@silenceclub.es">Enviar por email</a>
+        </div></div>
+      </form>
+      <p class="c-alt">¿Prefieres llamar? <a href="tel:+34685775581">685 77 55 81</a> · <a href="mailto:info@silenceclub.es">info@silenceclub.es</a></p>
     </div>
     <div class="fv">
       <figure class="fv-c">
@@ -286,7 +318,6 @@
         <div class="fv-sum"><p>{{STAR}}Por dónde empezar</p><ol><li>Un chat para tus dudas.</li><li>Que te encuentren en Google.</li></ol></div>
         <div class="fv-free">
           <p><b>Sin coste ni compromiso.</b><span class="free"><span class="fs" aria-hidden="true">{{STAR}}<i></i><i></i><i></i></span>Gratis</span></p>
-          <a class="btn solid" href="#contacto">Quiero mi valoración</a>
         </div>
       </figure>
     </div>
@@ -303,48 +334,7 @@
   </div>
 </section>
 
-<section class="contact" id="contacto">
-  <div class="wrap grid">
-    {{DOT}}
-    <h2 class="h2">Cuéntanos dónde estás.</h2>
-    <p class="lead">Tres toques y tu mensaje queda escrito. O hazlo en el chat: llega igual.</p>
-    <form class="qf" action="mailto:info@silenceclub.es" method="post" enctype="text/plain">
-      <fieldset>
-        <legend><b>1</b>¿En qué momento estás?</legend>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="st" value="0"><span>Recién formada</span></label>
-          <label class="opt"><input type="radio" name="st" value="1"><span>Con experiencia y agenda irregular</span></label>
-          <label class="opt"><input type="radio" name="st" value="2"><span>Estudio consolidado</span></label>
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend><b>2</b>¿Qué te frena ahora? <small>Puedes elegir varias</small></legend>
-        <div class="opts">
-          <label class="opt"><input type="checkbox" name="fr" value="0"><span>Si no publico, no me reservan</span></label>
-          <label class="opt"><input type="checkbox" name="fr" value="1"><span>Solo me eligen por el precio</span></label>
-          <label class="opt"><input type="checkbox" name="fr" value="2"><span>Contesto WhatsApp todo el día</span></label>
-          <label class="opt"><input type="checkbox" name="fr" value="3"><span>Reservan y no vienen</span></label>
-          <label class="opt"><input type="checkbox" name="fr" value="4"><span>Vienen una vez y no vuelven</span></label>
-          <label class="opt"><input type="checkbox" name="fr" value="5"><span>No sé qué me funciona</span></label>
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend><b>3</b>¿Quién eres?</legend>
-        <div class="qf-f">
-          <input type="text" name="nombre" autocomplete="name" placeholder="Tu nombre y tu estudio" aria-label="Tu nombre y tu estudio">
-          <input type="text" name="ciudad" autocomplete="address-level2" placeholder="Ciudad" aria-label="Ciudad">
-        </div>
-      </fieldset>
-      <div class="qf-pv" aria-live="polite"><p>Tu mensaje</p><p class="qf-msg"></p></div>
-      <div class="qf-go">
-        <a class="btn solid" id="qf-wa" href="https://wa.me/34685775581" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 12.4c-.3-.1-1.7-.8-1.9-.9s-.5-.1-.6.1-.7.9-.9 1.1-.3.2-.6.1a7.6 7.6 0 0 1-3.8-3.3c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.9-2c-.2-.5-.4-.5-.6-.5h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg>Enviar por WhatsApp</a>
-        <a class="btn ghost" id="qf-em" href="mailto:info@silenceclub.es">Enviar por email</a>
-      </div>
-    </form>
-    <p class="c-alt"><button type="button" class="c-chat" data-chat-open>{{I_CHAT}}Prefiero hacerlo en el chat</button><br>¿Prefieres llamar? <a href="tel:+34685775581">685 77 55 81</a> · <a href="mailto:info@silenceclub.es">info@silenceclub.es</a></p>
-  </div>
-</section>
-<footer class="site-foot">
+footer class="site-foot">
   <div class="wrap">
     <span class="fbrand"><svg class="logo" viewBox="0 0 362 97" role="img" aria-label="Silence Club"><use href="#sc-s0"/><use href="#sc-s1"/><use href="#sc-s2"/><use href="#sc-s3"/><use href="#sc-s4"/><use href="#sc-s5"/><use href="#sc-s6"/><path class="ln" d="M0 48H358"/><use href="#sc-c0"/><use href="#sc-c1"/><use href="#sc-c2"/><use href="#sc-c3"/><circle class="db" cx="351" cy="86.5" r="9"/><path d="M351 77.5a9 9 0 0 1 0 18z"/></svg><span>Entornos digitales para estudios de belleza y micropigmentación</span></span>
     <a href="/">silenceclub.es</a>

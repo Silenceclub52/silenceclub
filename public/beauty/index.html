@@ -472,8 +472,8 @@ section.bela{padding:clamp(88px,11vw,150px) 0;background:var(--bur);color:var(--
 /* Valoración inicial: una ficha sencilla que hace Jorge con cada estudio. Las seis partes, cómo están y por dónde empezar */
 .svc-l{grid-column:1/span 5;align-self:start}
 .svc-l .lead{margin-top:20px}
-.svc-l .lead.s{margin-top:14px;font-size:15.5px}
 .fv{--sp:24px;grid-column:7/span 6;position:relative}
+@media (min-width:901px){.fv{position:sticky;top:110px;align-self:start}}
 .fv-c{margin:0;padding:22px var(--sp) 0;overflow:hidden;border-radius:24px;background:var(--papel);box-shadow:inset 0 0 0 1px var(--linea),0 30px 60px -36px rgba(74,10,25,.4)}
 .fv-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .fv-t{font:400 25px/1.1 var(--serif);font-variation-settings:"SOFT" 100;letter-spacing:-.015em}
@@ -532,15 +532,16 @@ section.bela{padding:clamp(88px,11vw,150px) 0;background:var(--bur);color:var(--
 .ask-go .ico{width:19px;height:19px;stroke:currentColor}
 
 /* Contacto: tres toques y el mensaje queda escrito, como en el chat de Bela */
-.contact{padding:clamp(88px,11vw,150px) 0 clamp(88px,10vw,136px);text-align:center}
-.contact .dot{grid-column:1/-1;display:block;width:12px;height:12px;margin:0 auto 28px;color:var(--grafito)}
-.contact .h2{grid-column:1/-1;font-size:clamp(42px,6vw,88px);line-height:.98;letter-spacing:-.035em}
-.contact .lead{grid-column:2/span 10;max-width:32em;margin:24px auto 0}
-.qf{grid-column:3/span 8;display:grid;gap:26px;margin-top:44px;text-align:left}
+.qf{display:grid;gap:28px;margin-top:38px;padding-top:30px;border-top:1px solid var(--linea)}
+.qf.js .qf-s{display:none}
+.qf.js .qf-s.on{display:block;animation:qfin .55s cubic-bezier(.3,.8,.3,1) both}
+.qf-end{display:grid;gap:14px}
+.qf.js .qf-end.on{display:grid}
+@keyframes qfin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .qf fieldset{margin:0;padding:0;border:0;min-width:0}
-.qf legend{display:flex;align-items:baseline;gap:10px;padding:0;margin-bottom:12px;font:600 12px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--grafito)}
-.qf legend b{font:400 16px/1 var(--serif);font-variation-settings:"SOFT" 100;letter-spacing:0;color:var(--ac);font-feature-settings:"lnum"}
-.qf legend small{font-weight:500;letter-spacing:.02em;text-transform:none;font-size:12.5px;opacity:.8}
+.qf legend{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:0;margin-bottom:14px;font:600 clamp(18px,1.6vw,21px)/1.25 var(--sans);letter-spacing:-.015em;color:var(--tinta)}
+.qf legend b{font:400 22px/1 var(--serif);font-variation-settings:"SOFT" 100;letter-spacing:0;color:var(--ac);font-feature-settings:"lnum"}
+.qf legend small{font-weight:400;letter-spacing:0;font-size:14px;color:var(--grafito)}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opt{position:relative;display:inline-flex}
 .opt input{position:absolute;opacity:0;width:1px;height:1px}
@@ -557,11 +558,8 @@ section.bela{padding:clamp(88px,11vw,150px) 0;background:var(--bur);color:var(--
 .qf-msg{margin-top:10px;font-size:16px;line-height:1.5;white-space:pre-line;color:var(--tinta)}
 .qf-go{display:flex;flex-wrap:wrap;gap:12px}
 .qf-go .btn svg{width:18px;height:18px;fill:currentColor;stroke:none}
-.c-alt{grid-column:1/-1;margin-top:40px;font-size:15.5px;color:var(--grafito)}
+.c-alt{margin-top:26px;font-size:15px;color:var(--grafito)}
 .c-alt a{color:var(--tinta);text-underline-offset:4px;text-decoration-thickness:1px}
-.c-alt{line-height:2}
-.c-chat{display:inline-flex;align-items:center;gap:8px;margin-bottom:6px;padding:0;border:0;background:none;font:500 16px/1.5 var(--sans);color:var(--tinta);text-decoration:underline;text-decoration-color:var(--ac);text-decoration-thickness:1px;text-underline-offset:5px;cursor:pointer}
-.c-chat .ico{width:18px;height:18px;color:var(--ac)}
 
 .site-foot{background:var(--tinta);color:rgba(252,250,249,.62);font-size:14px}
 .site-foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px 32px;flex-wrap:wrap;padding-top:34px;padding-bottom:calc(34px + env(safe-area-inset-bottom,0px))}
@@ -569,7 +567,7 @@ section.bela{padding:clamp(88px,11vw,150px) 0;background:var(--bur);color:var(--
 .fbrand .logo{height:30px;width:auto;color:var(--papel)}
 .site-foot a{color:inherit;text-underline-offset:4px}
 
-/* Móvil: abajo, el chat y la valoración siempre a mano (salvo cuando ya estás en la ficha o en el contacto) */
+/* Móvil: abajo, el chat y la valoración siempre a mano (salvo cuando ya estás en la ficha o en su formulario) */
 .dock{display:none}
 @media (max-width:900px){
   .dock{position:fixed;left:12px;right:12px;bottom:10px;bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:18;display:flex;gap:8px;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .24s ease-in,transform .24s ease-in}
@@ -686,7 +684,7 @@ section.bela{padding:clamp(88px,11vw,150px) 0;background:var(--bur);color:var(--
   .hero .pitch{margin-top:30px}
   .eco-t,.eco-r{grid-column:1/-1}
   .eco-r{justify-self:center;max-width:480px;margin-top:32px}
-  .pn-t,.pn-v,.pain.r .pn-t,.pain.r .pn-v,.pain.wide .pn-t,.svc-l,.fv,.contact .lead{grid-column:1/-1}
+  .pn-t,.pn-v,.pain.r .pn-t,.pain.r .pn-v,.pain.wide .pn-t,.svc-l,.fv{grid-column:1/-1}
   .pn-t,.pain.r .pn-t{grid-row:1}
   .pn-v,.pain.r .pn-v{grid-row:2;margin-top:clamp(32px,6vw,44px)}
   .fv{margin-top:48px}
@@ -720,7 +718,6 @@ section.bela{padding:clamp(88px,11vw,150px) 0;background:var(--bur);color:var(--
   .msg{margin:10px 0 0}
   .qf-f{grid-template-columns:1fr}
   .qf-go .btn{flex:1 1 100%}
-  .contact .h2{font-size:clamp(38px,11vw,56px)}
 }
 @media (max-width:360px){.hero h1{font-size:29px}}
 @supports not (aspect-ratio:1){.eco-r::before{padding-top:100%}}
@@ -748,7 +745,7 @@ section.bela{padding:clamp(88px,11vw,150px) 0;background:var(--bur);color:var(--
       <li><a href="#captacion">Lo que te frena</a></li>
       <li><a href="#ecosistema">Ecosistema 360º</a></li>
       <li><a href="#bela">Caso Bela</a></li>
-      <li><a href="#contacto" class="cta">Hablemos</a></li>
+      <li><a href="#valoracion" class="cta">Hablemos</a></li>
     </ul>
     <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mmenu"><svg viewBox="0 0 22 14" aria-hidden="true"><path class="l1" d="M1 2H21"/><path class="l2" d="M1 7H21"/><path class="l3" d="M1 12H21"/></svg></button>
     </div>
@@ -758,8 +755,7 @@ section.bela{padding:clamp(88px,11vw,150px) 0;background:var(--bur);color:var(--
       <li><a href="#captacion">Lo que te frena</a></li>
       <li><a href="#ecosistema">Ecosistema 360º</a></li>
       <li><a href="#bela">Caso Bela</a></li>
-      <li><a href="#valoracion">Valoración gratis</a></li>
-      <li><a href="#contacto" class="cta">Hablemos</a></li>
+      <li><a href="#valoracion" class="cta">Hablemos</a></li>
     </ul>
   </div>
 </nav>
@@ -1005,8 +1001,41 @@ section.bela{padding:clamp(88px,11vw,150px) 0;background:var(--bur);color:var(--
     <div class="svc-l">
       <p class="eyebrow"><svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.4" fill="none" stroke="currentColor" stroke-width="1"/><path d="M5 .6a4.4 4.4 0 0 1 0 8.8z" fill="currentColor"/></svg>Valoración inicial · Gratis</p>
       <h2 class="h2">Empezamos por ver dónde estás.</h2>
-      <p class="lead">Repaso contigo las seis partes de tu negocio digital. Te digo qué funciona, qué falta y por dónde empezar.</p>
-      <p class="lead s">Sin coste, y aunque luego no trabajemos juntos.</p>
+      <p class="lead">Repaso contigo las seis partes de tu negocio digital y te digo por dónde empezar. Sin coste, y aunque luego no trabajemos juntos.</p>
+    <form class="qf" id="contacto" action="mailto:info@silenceclub.es" method="post" enctype="text/plain">
+        <fieldset>
+          <legend><b>1</b>¿En qué momento estás?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="st" value="0"><span>Recién formada</span></label>
+            <label class="opt"><input type="radio" name="st" value="1"><span>Con experiencia y agenda irregular</span></label>
+            <label class="opt"><input type="radio" name="st" value="2"><span>Estudio consolidado</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="qf-s">
+          <legend><b>2</b>¿Qué te frena ahora? <small>Puedes elegir varias</small></legend>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" name="fr" value="0"><span>Si no publico, no me reservan</span></label>
+            <label class="opt"><input type="checkbox" name="fr" value="1"><span>Solo me eligen por el precio</span></label>
+            <label class="opt"><input type="checkbox" name="fr" value="2"><span>Contesto WhatsApp todo el día</span></label>
+            <label class="opt"><input type="checkbox" name="fr" value="3"><span>Reservan y no vienen</span></label>
+            <label class="opt"><input type="checkbox" name="fr" value="4"><span>Vienen una vez y no vuelven</span></label>
+            <label class="opt"><input type="checkbox" name="fr" value="5"><span>No sé qué me funciona</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="qf-s">
+          <legend><b>3</b>¿Quién eres?</legend>
+          <div class="qf-f">
+            <input type="text" name="nombre" autocomplete="name" placeholder="Tu nombre y tu estudio" aria-label="Tu nombre y tu estudio">
+            <input type="text" name="ciudad" autocomplete="address-level2" placeholder="Ciudad" aria-label="Ciudad">
+          </div>
+        </fieldset>
+        <div class="qf-s qf-end"><div class="qf-pv" aria-live="polite"><p>Tu mensaje</p><p class="qf-msg"></p></div>
+        <div class="qf-go">
+          <a class="btn solid" id="qf-wa" href="https://wa.me/34685775581" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 12.4c-.3-.1-1.7-.8-1.9-.9s-.5-.1-.6.1-.7.9-.9 1.1-.3.2-.6.1a7.6 7.6 0 0 1-3.8-3.3c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.9-2c-.2-.5-.4-.5-.6-.5h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg>Enviar por WhatsApp</a>
+          <a class="btn ghost" id="qf-em" href="mailto:info@silenceclub.es">Enviar por email</a>
+        </div></div>
+      </form>
+      <p class="c-alt">¿Prefieres llamar? <a href="tel:+34685775581">685 77 55 81</a> · <a href="mailto:info@silenceclub.es">info@silenceclub.es</a></p>
     </div>
     <div class="fv">
       <figure class="fv-c">
@@ -1022,7 +1051,6 @@ section.bela{padding:clamp(88px,11vw,150px) 0;background:var(--bur);color:var(--
         <div class="fv-sum"><p><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .8l1.2 3.9L11.2 6 7.2 7.3 6 11.2 4.8 7.3.8 6l4-1.3z"/></svg>Por dónde empezar</p><ol><li>Un chat para tus dudas.</li><li>Que te encuentren en Google.</li></ol></div>
         <div class="fv-free">
           <p><b>Sin coste ni compromiso.</b><span class="free"><span class="fs" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .8l1.2 3.9L11.2 6 7.2 7.3 6 11.2 4.8 7.3.8 6l4-1.3z"/></svg><i></i><i></i><i></i></span>Gratis</span></p>
-          <a class="btn solid" href="#contacto">Quiero mi valoración</a>
         </div>
       </figure>
     </div>
@@ -1039,48 +1067,7 @@ section.bela{padding:clamp(88px,11vw,150px) 0;background:var(--bur);color:var(--
   </div>
 </section>
 
-<section class="contact" id="contacto">
-  <div class="wrap grid">
-    <svg class="dot" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.4" fill="none" stroke="currentColor" stroke-width="1"/><path d="M5 .6a4.4 4.4 0 0 1 0 8.8z" fill="currentColor"/></svg>
-    <h2 class="h2">Cuéntanos dónde estás.</h2>
-    <p class="lead">Tres toques y tu mensaje queda escrito. O hazlo en el chat: llega igual.</p>
-    <form class="qf" action="mailto:info@silenceclub.es" method="post" enctype="text/plain">
-      <fieldset>
-        <legend><b>1</b>¿En qué momento estás?</legend>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="st" value="0"><span>Recién formada</span></label>
-          <label class="opt"><input type="radio" name="st" value="1"><span>Con experiencia y agenda irregular</span></label>
-          <label class="opt"><input type="radio" name="st" value="2"><span>Estudio consolidado</span></label>
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend><b>2</b>¿Qué te frena ahora? <small>Puedes elegir varias</small></legend>
-        <div class="opts">
-          <label class="opt"><input type="checkbox" name="fr" value="0"><span>Si no publico, no me reservan</span></label>
-          <label class="opt"><input type="checkbox" name="fr" value="1"><span>Solo me eligen por el precio</span></label>
-          <label class="opt"><input type="checkbox" name="fr" value="2"><span>Contesto WhatsApp todo el día</span></label>
-          <label class="opt"><input type="checkbox" name="fr" value="3"><span>Reservan y no vienen</span></label>
-          <label class="opt"><input type="checkbox" name="fr" value="4"><span>Vienen una vez y no vuelven</span></label>
-          <label class="opt"><input type="checkbox" name="fr" value="5"><span>No sé qué me funciona</span></label>
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend><b>3</b>¿Quién eres?</legend>
-        <div class="qf-f">
-          <input type="text" name="nombre" autocomplete="name" placeholder="Tu nombre y tu estudio" aria-label="Tu nombre y tu estudio">
-          <input type="text" name="ciudad" autocomplete="address-level2" placeholder="Ciudad" aria-label="Ciudad">
-        </div>
-      </fieldset>
-      <div class="qf-pv" aria-live="polite"><p>Tu mensaje</p><p class="qf-msg"></p></div>
-      <div class="qf-go">
-        <a class="btn solid" id="qf-wa" href="https://wa.me/34685775581" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 12.4c-.3-.1-1.7-.8-1.9-.9s-.5-.1-.6.1-.7.9-.9 1.1-.3.2-.6.1a7.6 7.6 0 0 1-3.8-3.3c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.9-2c-.2-.5-.4-.5-.6-.5h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg>Enviar por WhatsApp</a>
-        <a class="btn ghost" id="qf-em" href="mailto:info@silenceclub.es">Enviar por email</a>
-      </div>
-    </form>
-    <p class="c-alt"><button type="button" class="c-chat" data-chat-open><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6c0 3.9-3.6 7-8 7-1.2 0-2.4-.2-3.4-.7L4.2 19.1l1.3-3.5c-.9-1.1-1.5-2.5-1.5-4 0-3.9 3.6-7 8-7s8 3.1 8 7z"/></svg>Prefiero hacerlo en el chat</button><br>¿Prefieres llamar? <a href="tel:+34685775581">685 77 55 81</a> · <a href="mailto:info@silenceclub.es">info@silenceclub.es</a></p>
-  </div>
-</section>
-<footer class="site-foot">
+footer class="site-foot">
   <div class="wrap">
     <span class="fbrand"><svg class="logo" viewBox="0 0 362 97" role="img" aria-label="Silence Club"><use href="#sc-s0"/><use href="#sc-s1"/><use href="#sc-s2"/><use href="#sc-s3"/><use href="#sc-s4"/><use href="#sc-s5"/><use href="#sc-s6"/><path class="ln" d="M0 48H358"/><use href="#sc-c0"/><use href="#sc-c1"/><use href="#sc-c2"/><use href="#sc-c3"/><circle class="db" cx="351" cy="86.5" r="9"/><path d="M351 77.5a9 9 0 0 1 0 18z"/></svg><span>Entornos digitales para estudios de belleza y micropigmentación</span></span>
     <a href="/">silenceclub.es</a>
@@ -1564,18 +1551,22 @@ section.bela{padding:clamp(88px,11vw,150px) 0;background:var(--bur);color:var(--
   function waUrl(m){return 'https://wa.me/'+WAN+'?text='+encodeURIComponent(m);}
   function mailUrl(m,n){return 'mailto:'+MAIL+'?subject='+encodeURIComponent('Valoración inicial'+(n?' · '+n:''))+'&body='+encodeURIComponent(m);}
 
-  /* Contacto: tres toques y el mensaje queda escrito */
+  /* Formulario de la valoración: empieza por una pregunta y las siguientes aparecen al contestar; al final, el mensaje ya escrito */
   var form=document.querySelector('.qf'),formSet=function(){};
   (function(){
     var f=form;if(!f)return;
-    var msgEl=f.querySelector('.qf-msg'),waB=document.getElementById('qf-wa'),emB=document.getElementById('qf-em');
+    var msgEl=f.querySelector('.qf-msg'),waB=document.getElementById('qf-wa'),emB=document.getElementById('qf-em'),S=f.querySelectorAll('.qf-s');
+    f.classList.add('js');
+    function show(i,go){var el=S[i];if(!el||el.classList.contains('on'))return;el.classList.add('on');
+      if(!go)return;var r=el.getBoundingClientRect();if(r.bottom>innerHeight-24)window.scrollBy({top:Math.min(r.bottom-innerHeight+48,r.top-96),behavior:reduce?'auto':'smooth'});}
+    function steps(){if(f.querySelector('input[name=st]:checked'))show(0,1);if(f.querySelector('input[name=fr]:checked'))show(1,1);if(f.nombre.value.trim())show(2);}
     function build(){
       var st=f.querySelector('input[name=st]:checked'),d={st:st?+st.value:-1,fr:[].map.call(f.querySelectorAll('input[name=fr]:checked'),function(i){return +i.value;}),n:f.nombre.value.trim(),c:f.ciudad.value.trim()},m=mensaje(d);
       msgEl.textContent=m;waB.href=waUrl(m);emB.href=mailUrl(m,d.n);}
-    f.addEventListener('input',build);f.addEventListener('change',build);f.addEventListener('submit',function(e){e.preventDefault();});
+    f.addEventListener('input',function(){build();steps();});f.addEventListener('change',function(){build();steps();});f.addEventListener('submit',function(e){e.preventDefault();});
     /* Lo que se contesta en el chat queda también en el formulario */
     formSet=function(d){[].forEach.call(f.querySelectorAll('input[name=st]'),function(i){i.checked=+i.value===d.st;});
-      [].forEach.call(f.querySelectorAll('input[name=fr]'),function(i){i.checked=d.fr.indexOf(+i.value)>=0;});f.nombre.value=d.n;f.ciudad.value=d.c;build();};
+      [].forEach.call(f.querySelectorAll('input[name=fr]'),function(i){i.checked=d.fr.indexOf(+i.value)>=0;});f.nombre.value=d.n;f.ciudad.value=d.c;build();[0,1,2].forEach(function(i){show(i);});};
     build();
   })();
 
@@ -1663,7 +1654,7 @@ section.bela{padding:clamp(88px,11vw,150px) 0;background:var(--bur);color:var(--
     if(ask0&&IO&&!reduce){document.body.appendChild(tip);var was=false;whileSeen(ask0,function(v){if(v&&!was)call();was=v;},{threshold:.6});}
   })();
 
-  /* Móvil: el dock (chat y valoración) aparece tras el hero y se aparta cuando ya estás en la ficha de la valoración o en el contacto */
+  /* Móvil: el dock (chat y valoración) aparece tras el hero y se aparta cuando ya estás en la ficha de la valoración o en su formulario */
   (function(){
     var dk=document.querySelector('.dock'),acts=document.querySelector('.hero .actions'),fc=document.querySelector('.fv'),ct=document.getElementById('contacto'),t=false;
     if(!dk)return;

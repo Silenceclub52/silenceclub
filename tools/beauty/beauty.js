@@ -472,18 +472,22 @@
   function waUrl(m){return 'https://wa.me/'+WAN+'?text='+encodeURIComponent(m);}
   function mailUrl(m,n){return 'mailto:'+MAIL+'?subject='+encodeURIComponent('Valoración inicial'+(n?' · '+n:''))+'&body='+encodeURIComponent(m);}
 
-  /* Contacto: tres toques y el mensaje queda escrito */
+  /* Formulario de la valoración: empieza por una pregunta y las siguientes aparecen al contestar; al final, el mensaje ya escrito */
   var form=document.querySelector('.qf'),formSet=function(){};
   (function(){
     var f=form;if(!f)return;
-    var msgEl=f.querySelector('.qf-msg'),waB=document.getElementById('qf-wa'),emB=document.getElementById('qf-em');
+    var msgEl=f.querySelector('.qf-msg'),waB=document.getElementById('qf-wa'),emB=document.getElementById('qf-em'),S=f.querySelectorAll('.qf-s');
+    f.classList.add('js');
+    function show(i,go){var el=S[i];if(!el||el.classList.contains('on'))return;el.classList.add('on');
+      if(!go)return;var r=el.getBoundingClientRect();if(r.bottom>innerHeight-24)window.scrollBy({top:Math.min(r.bottom-innerHeight+48,r.top-96),behavior:reduce?'auto':'smooth'});}
+    function steps(){if(f.querySelector('input[name=st]:checked'))show(0,1);if(f.querySelector('input[name=fr]:checked'))show(1,1);if(f.nombre.value.trim())show(2);}
     function build(){
       var st=f.querySelector('input[name=st]:checked'),d={st:st?+st.value:-1,fr:[].map.call(f.querySelectorAll('input[name=fr]:checked'),function(i){return +i.value;}),n:f.nombre.value.trim(),c:f.ciudad.value.trim()},m=mensaje(d);
       msgEl.textContent=m;waB.href=waUrl(m);emB.href=mailUrl(m,d.n);}
-    f.addEventListener('input',build);f.addEventListener('change',build);f.addEventListener('submit',function(e){e.preventDefault();});
+    f.addEventListener('input',function(){build();steps();});f.addEventListener('change',function(){build();steps();});f.addEventListener('submit',function(e){e.preventDefault();});
     /* Lo que se contesta en el chat queda también en el formulario */
     formSet=function(d){[].forEach.call(f.querySelectorAll('input[name=st]'),function(i){i.checked=+i.value===d.st;});
-      [].forEach.call(f.querySelectorAll('input[name=fr]'),function(i){i.checked=d.fr.indexOf(+i.value)>=0;});f.nombre.value=d.n;f.ciudad.value=d.c;build();};
+      [].forEach.call(f.querySelectorAll('input[name=fr]'),function(i){i.checked=d.fr.indexOf(+i.value)>=0;});f.nombre.value=d.n;f.ciudad.value=d.c;build();[0,1,2].forEach(function(i){show(i);});};
     build();
   })();
 
@@ -571,7 +575,7 @@
     if(ask0&&IO&&!reduce){document.body.appendChild(tip);var was=false;whileSeen(ask0,function(v){if(v&&!was)call();was=v;},{threshold:.6});}
   })();
 
-  /* Móvil: el dock (chat y valoración) aparece tras el hero y se aparta cuando ya estás en la ficha de la valoración o en el contacto */
+  /* Móvil: el dock (chat y valoración) aparece tras el hero y se aparta cuando ya estás en la ficha de la valoración o en su formulario */
   (function(){
     var dk=document.querySelector('.dock'),acts=document.querySelector('.hero .actions'),fc=document.querySelector('.fv'),ct=document.getElementById('contacto'),t=false;
     if(!dk)return;
