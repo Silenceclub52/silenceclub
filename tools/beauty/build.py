@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Monta public/beauty/index.html a partir de beauty.css, body.html y beauty.js (uso: python3 tools/beauty/build.py).
 - Solo versión de día (sin modo oscuro ni selector).
-- Las dudas salen de una sola lista: el HTML visible y el JSON-LD FAQPage son idénticos."""
+- Las dudas salen de una sola lista (FAQ): las preguntas de la franja 'Dudas' y las respuestas del chat de Silence.
+- Cormorant Garamond y Hanken Grotesk solo las usan las demos del chat de Bela (sus tipografías reales)."""
 import json, re, html, os
 B = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(B))
@@ -19,19 +20,24 @@ URL = 'https://silenceclub.es/beauty/'
 OG = 'https://silenceclub.es/img/og-beauty-2026.jpg'
 OG_ALT = 'Silence Club Beauty. Construimos entornos digitales para tu ecosistema de micropigmentación.'
 
+# Dudas: viven en el chat de Silence (con la voz de Jorge). La franja "Dudas" enseña las preguntas y abre el chat en cada una
 FAQ = [
  ('¿Necesito saber de marketing?',
-  'No. Te lo explicamos sin tecnicismos y lo construimos nosotros. Tú decides con datos claros y sigues a lo tuyo: micropigmentar.'),
- ('Ya tengo Instagram, ¿no es suficiente?',
-  'Instagram está bien para enseñar tu trabajo, pero es un solo canal y el más saturado: si dejas de publicar, desapareces. Una web, Google y las IA te traen clientas que ya buscan reservar, aunque ese día no publiques.'),
- ('Uso Booksy (u otra app de reservas), ¿tengo que dejarla?',
-  'No. La conectamos a tu web para que reserven sin salir de ella, como hicimos con Bela. Si más adelante quieres tu propia agenda y tu pasarela de pago, las montamos.'),
+  ['No. Te lo explico sin tecnicismos y lo construyo yo.', 'Tú decides con datos claros y sigues a lo tuyo: micropigmentar.']),
+ ('Ya tengo Instagram, ¿no basta?',
+  ['Instagram está bien para enseñar tu trabajo, pero es un solo canal y el más saturado: si dejas de publicar, desapareces.',
+   'Una web, Google y las IA te traen clientas que ya buscan reservar, aunque ese día no publiques.']),
+ ('Uso Booksy, ¿tengo que dejarlo?',
+  ['No. Lo conecto a tu web para que reserven sin salir de ella, como en Bela.',
+   'Si más adelante quieres tu propia agenda y tu pasarela de pago, te las monto.']),
  ('¿El chat es un robot con IA?',
-  'No. Responde con tus palabras lo que tú le has enseñado, sin inventarse nada. Vemos qué preguntan tus clientas y en qué se atascan, y lo vamos ampliando. Cuando hace falta una persona, abre tu WhatsApp con el mensaje ya escrito.'),
- ('¿Trabajáis fuera de Valencia?',
-  'Sí. Trabajamos en remoto con estudios de toda España. Tenemos proyectos en Valencia, Mallorca y Huesca.'),
+  ['No, como este: responde lo que le he enseñado, con tus palabras, sin inventarse nada.',
+   'Vemos qué preguntan tus clientas y lo vamos ampliando. Cuando hace falta una persona, abre tu WhatsApp con el mensaje ya escrito.']),
+ ('¿Trabajas fuera de Valencia?',
+  ['Sí. Trabajo en remoto con estudios de toda España. Tengo proyectos en Valencia, Mallorca y Huesca.']),
  ('¿Cuánto cuesta?',
-  'Depende de lo que ya tengas y de por dónde empecemos. Por eso lo primero es la valoración inicial, que es gratis: te decimos dónde están tus huecos, qué haríamos y cuánto cuesta antes de que decidas nada.'),
+  ['Depende de lo que ya tengas y de por dónde empecemos.',
+   'Por eso lo primero es la valoración inicial, que es gratis: te digo qué tienes, qué te falta, por dónde empezar y cuánto cuesta, antes de que decidas nada.']),
 ]
 
 I = {
@@ -64,14 +70,16 @@ I.update({
 css = open(os.path.join(B, 'beauty.css')).read()
 
 body = open(os.path.join(B, 'body.html')).read()
-faq_html = '\n'.join('      <details><summary>%s<i aria-hidden="true"></i></summary><p>%s</p></details>' % (html.escape(q, False), html.escape(a, False)) for q, a in FAQ)
-body = body.replace('{{SCDEFS}}', scdefs).replace('{{FAQ}}', faq_html)
+ask_html = ''.join('<button type="button" class="ask-q" data-chat-q="%d">%s</button>' % (i, html.escape(q, False)) for i, (q, a) in enumerate(FAQ))
+body = body.replace('{{SCDEFS}}', scdefs).replace('{{ASK}}', ask_html)
 for k, v in I.items():
     body = body.replace('{{%s}}' % k, v)
 left = re.findall(r'\{\{\w+\}\}', body)
 assert not left, left
 
 js = open(os.path.join(B, 'beauty.js')).read()
+assert '/*FAQ*/[]' in js
+js = js.replace('/*FAQ*/[]', json.dumps([[q, a] for q, a in FAQ], ensure_ascii=False))
 
 ld = {"@context": "https://schema.org", "@graph": [
   {"@type": "ProfessionalService", "@id": "https://silenceclub.es/#silenceclub", "name": "Silence Club", "url": "https://silenceclub.es/",
@@ -82,8 +90,6 @@ ld = {"@context": "https://schema.org", "@graph": [
    "areaServed": {"@type": "Country", "name": "España"},
    "audience": {"@type": "BusinessAudience", "name": "Micropigmentadoras, artistas PMU y estudios de belleza"},
    "offers": {"@type": "Offer", "name": "Valoración inicial de tu estudio", "price": "0", "priceCurrency": "EUR"}},
-  {"@type": "FAQPage", "@id": URL + "#dudas", "mainEntity": [
-    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]},
   {"@type": "BreadcrumbList", "itemListElement": [
     {"@type": "ListItem", "position": 1, "name": "Silence Club", "item": "https://silenceclub.es/"},
     {"@type": "ListItem", "position": 2, "name": "Beauty", "item": URL}]}
@@ -125,7 +131,7 @@ head = '''<!DOCTYPE html>
 <script type="application/ld+json">%(ld)s</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,100;1,9..144,300..600,100&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,100;1,9..144,300..600,100&family=Figtree:wght@400;500;600&family=Cormorant+Garamond:wght@400;500&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
 ''' % {'t': html.escape(TITLE), 'd': html.escape(DESC), 'u': URL, 'og': OG, 'oa': html.escape(OG_ALT), 'ld': json.dumps(ld, ensure_ascii=False)}
 
 doc = head + '<style>\n' + css.strip() + '\n</style>\n</head>\n<body>\n' + body.strip() + '\n\n<script>\n' + js.strip() + '\n</script>\n</body>\n</html>\n'
