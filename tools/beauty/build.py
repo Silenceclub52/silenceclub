@@ -29,8 +29,6 @@ FAQ = [
   'No. La conectamos a tu web para que reserven sin salir de ella, como hicimos con Bela. Si más adelante quieres tu propia agenda y tu pasarela de pago, las montamos.'),
  ('¿El chat es un robot con IA?',
   'No. Responde con tus palabras lo que tú le has enseñado, sin inventarse nada. Vemos qué preguntan tus clientas y en qué se atascan, y lo vamos ampliando. Cuando hace falta una persona, abre tu WhatsApp con el mensaje ya escrito.'),
- ('Acabo de terminar mi formación, ¿no es pronto?',
-  'Es el mejor momento: empiezas con la base hecha en lugar de arreglarla dentro de dos años. Empezamos por lo imprescindible y crecemos contigo.'),
  ('¿Trabajáis fuera de Valencia?',
   'Sí. Trabajamos en remoto con estudios de toda España. Tenemos proyectos en Valencia, Mallorca y Huesca.'),
  ('¿Cuánto cuesta?',
@@ -40,13 +38,7 @@ FAQ = [
 I = {
  'HD': '<svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.4" fill="none" stroke="currentColor" stroke-width="1"/><path d="M5 .6a4.4 4.4 0 0 1 0 8.8z" fill="currentColor"/></svg>',
  'DOT': '<svg class="dot" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.4" fill="none" stroke="currentColor" stroke-width="1"/><path d="M5 .6a4.4 4.4 0 0 1 0 8.8z" fill="currentColor"/></svg>',
- 'CHK': '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.5 10.2l2.4 2.4 4.6-5"/></svg>',
- 'GO': '<svg class="go" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9.5 1.5L14 6l-4.5 4.5"/></svg>',
- 'ARR': '<svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9.5 1.5L14 6l-4.5 4.5"/></svg>',
  'SP': '<path d="M0-10C.9-2.6 2.6-.9 10 0 2.6.9.9 2.6 0 10-.9 2.6-2.6.9-10 0-2.6-.9-.9-2.6 0-10Z"/>',
- 'SPARK': '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.8l1.6 5.6L16.2 9l-5.6 1.6L9 16.2l-1.6-5.6L1.8 9l5.6-1.6z"/></svg>',
- 'OK': '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>',
- 'X': '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>',
  'STAR': '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .8l1.2 3.9L11.2 6 7.2 7.3 6 11.2 4.8 7.3.8 6l4-1.3z"/></svg>',
 }
 

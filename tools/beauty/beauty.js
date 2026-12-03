@@ -147,22 +147,15 @@
     },{threshold:.8});
   });
 
-  /* El ahora qué: lo que falta aparece pieza a pieza */
-  var miss=document.querySelector('.miss');
-  if(reduce||!IO)miss.classList.remove('wait');else onSee(miss,function(){miss.classList.remove('wait');},{threshold:.3});
-
-  /* ¿Quién eres? Lleva a su perfil y lo marca */
-  function litPersona(i){[].forEach.call(document.querySelectorAll('.pc'),function(p){p.classList.toggle('lit',p.getAttribute('data-p')===String(i));});}
-  [].forEach.call(document.querySelectorAll('.who a'),function(a){a.addEventListener('click',function(){litPersona(a.getAttribute('data-p'));});});
-
-  /* Ecosistema 360º: un anillo de sonido. Un pulso lo recorre (14 s la vuelta): donde pasa, la línea suena y enciende la pieza */
+  /* Ecosistema 360º: un anillo de sonido con las seis piezas. Un pulso lo recorre (14 s la vuelta): donde pasa, la línea suena y enciende la pieza */
   (function(){
     var box=document.querySelector('.eco-r');if(!box)return;
-    var c=box.querySelector('canvas'),N=[].slice.call(box.querySelectorAll('.eco-n')),L=[].slice.call(document.querySelectorAll('.eco-l li')),S=null,t0=performance.now(),vis=false,run=false,hot=-1,R=0,cx=0,cy=0;
+    var c=box.querySelector('canvas'),N=[].slice.call(box.querySelectorAll('.eco-n')),S=null,t0=performance.now(),vis=false,run=false,hot=-1,R=0,cx=0,cy=0;
+    /* Cada pieza, una cápsula sobre el anillo; si no cabe en el ancho (móvil), se mete hacia dentro */
     function size(){S=canv(c);cx=S.W/2;cy=S.H/2;R=S.W*.37;
-      N.forEach(function(n,i){var a=(-90+60*i)*Math.PI/180;n.style.transform='translate('+(cx+R*Math.cos(a)).toFixed(1)+'px,'+(cy+R*Math.sin(a)).toFixed(1)+'px)';});
+      N.forEach(function(n,i){var a=(-90+60*i)*Math.PI/180,h=n.offsetWidth/2+2,x=Math.max(h,Math.min(S.W-h,cx+R*Math.cos(a)));n.style.left=x.toFixed(1)+'px';n.style.top=(cy+R*Math.sin(a)).toFixed(1)+'px';});
       draw(reduce?0:(performance.now()-t0)/1000);}
-    function setHot(i){if(i===hot)return;hot=i;N.forEach(function(n,k){n.classList.toggle('hot',k===i);});L.forEach(function(l,k){l.classList.toggle('hot',k===i);});}
+    function setHot(i){if(i===hot)return;hot=i;N.forEach(function(n,k){n.classList.toggle('hot',k===i);});}
     function draw(t){
       var g=S.g,W=S.W,ink=cv('--tinta'),acc=cv('--ac'),lin=cv('--linea'),th0=-Math.PI/2+(reduce?0:(t/14)*Math.PI*2),tau=Math.PI*2;
       g.clearRect(0,0,W,S.H);
@@ -224,7 +217,7 @@
   /* 03 · El chat de Bela, en vivo: su árbol real (resumido) con sus textos. Un dedo lo usa solo hasta que lo tocas tú */
   (function(){
     var demo=document.querySelector('.cdemo');if(!demo)return;
-    var log=demo.querySelector('.cd-log'),opts=demo.querySelector('.cd-opts'),fing=demo.querySelector('.cd-tap'),steps=[].slice.call(document.querySelectorAll('.steps li')),wain=document.querySelector('.wa-in');
+    var log=demo.querySelector('.cd-log'),opts=demo.querySelector('.cd-opts'),fing=demo.querySelector('.cd-tap'),wain=document.querySelector('.wa-in');
     var ORI={google:['Google','¡Qué bien que nos encontraras! Gracias por contárnoslo.','Os he encontrado en Google.'],redes:['Redes sociales','¡Qué ilusión! Gracias por contárnoslo.','Os he conocido por redes sociales.'],reco:['Me lo recomendaron','¡Qué bonito! Dale las gracias de nuestra parte a quien te habló de nosotras.','Vengo por recomendación.'],otro:['De otra forma','¡Gracias por contárnoslo!','']};
     var T={micro:{s:'la micropigmentación de cejas',b:'Reservar micropigmentación',c:'la micro'},lam:{s:'el laminado de cejas',b:'Reservar laminado',c:'el laminado'},henna:{s:'el diseño de cejas con henna',b:'Reservar henna',c:'la henna'}};
     var DU={micro:[['¿Duele?',['Puedes notar molestias, y la sensibilidad cambia mucho de una persona a otra.','Antes de empezar te explicamos qué vas a sentir y vamos a tu ritmo: si necesitas parar, paramos.']],
@@ -240,11 +233,10 @@
     function clear(){timers.forEach(clearTimeout);timers=[];}
     function scroll(){log.scrollTop=log.scrollHeight;}
     function bubble(cls,html){var d=document.createElement('div');d.className='cd-m '+cls;d.innerHTML=html;log.appendChild(d);scroll();return d;}
-    function setStep(n){steps.forEach(function(s,i){s.classList.toggle('on',i===n);s.classList.toggle('dn',i<n);});}
     function chip(l,go,cls){return [l,go,cls];}
-    var inicio=chip('Volver al inicio',function(){say(['¿En qué más te ayudamos?'],null,menu(),0);},'cd-reset');
-    function say(msgs,acts,list,st){
-      if(st!=null)setStep(st);opts.innerHTML='';var i=0;
+    var inicio=chip('Volver al inicio',function(){say(['¿En qué más te ayudamos?'],null,menu());},'cd-reset');
+    function say(msgs,acts,list){
+      opts.innerHTML='';var i=0;
       (function next(){
         if(i<msgs.length){var ty=bubble('cd-bot cd-ty','<i></i><i></i><i></i>');later(function(){ty.className='cd-m cd-bot';ty.innerHTML='<p>'+msgs[i++]+'</p>';scroll();later(next,260);},reduce?0:560);}
         else{if(acts){log.appendChild(acts);scroll();}show(list);}
@@ -258,26 +250,26 @@
       b.addEventListener('click',function(e){if(e.isTrusted)stopAuto();d.remove();var me=bubble('cd-me','');me.textContent=a[0];later(a[1],320);});d.appendChild(b);});return d;}
     function menu(){return [chip('Quiero reservar',function(){reservar();}),chip('Ayúdame a elegir',elegir),chip('Tengo dudas',dudasQue),chip('Ver precios',precios),chip('Otra cosa',otra)];}
     function start(){clear();log.innerHTML='';opts.innerHTML='';origin='';si=0;setWa(null);
-      say(['¡Hola! Somos las hermanas de Bela.','Antes de nada, una pregunta rápida: <strong>¿cómo nos has conocido?</strong>'],null,Object.keys(ORI).map(function(k){return chip(ORI[k][0],function(){origin=k;say([ORI[k][1],'¿En qué te ayudamos?'],null,menu(),0);});}),0);}
+      say(['¡Hola! Somos las hermanas de Bela.','Antes de nada, una pregunta rápida: <strong>¿cómo nos has conocido?</strong>'],null,Object.keys(ORI).map(function(k){return chip(ORI[k][0],function(){origin=k;say([ORI[k][1],'¿En qué te ayudamos?'],null,menu());});}));}
     function reservar(k){var t=k&&T[k];
-      say(['¡Genial! Elige día y hora en nuestra agenda y te llega la confirmación al momento.'],acts([[t?t.b:'Elegir día y hora',function(){book();}],['Prefiero escribiros antes',function(){wa(t?'Hola, me interesa '+t.s+' y antes de reservar quería preguntaros una cosa.':'Hola, tengo una duda sobre vuestros tratamientos de cejas.');},'cd-lnk']]),[inicio],3);}
+      say(['¡Genial! Elige día y hora en nuestra agenda y te llega la confirmación al momento.'],acts([[t?t.b:'Elegir día y hora',function(){book();}],['Prefiero escribiros antes',function(){wa(t?'Hola, me interesa '+t.s+' y antes de reservar quería preguntaros una cosa.':'Hola, tengo una duda sobre vuestros tratamientos de cejas.');},'cd-lnk']]),[inicio]);}
     function elegir(){say(['Vamos a verlo. ¿Qué es lo que más te gustaría cambiar de tus cejas?'],null,[
       chip('Tengo huecos o me las dibujo',function(){rec('micro','tengo huecos en las cejas o me las dibujo cada día',['Por lo que nos cuentas, lo que suele encajar es la <strong>micropigmentación Hairstroke</strong>: trazos finísimos que imitan el pelo, rellenan los huecos y te ahorran dibujarlas cada mañana.','Dura entre 1 y 2 años aprox. y empieza desde 225 €. Antes de empezar te dibujamos el diseño en la cara: sin tu visto bueno, no empezamos.']);}),
       chip('Tengo pelo, pero va a su aire',function(){rec('lam','tengo pelo en las cejas, pero va a su aire',['Entonces lo tuyo suele ser el <strong>laminado de cejas</strong>: ordenamos tu propio vello en la dirección que te favorece y se queda ahí entre 4 y 8 semanas.','Sin efecto cepillo: decidimos contigo cuánto subir cada zona. Desde 35 €.']);}),
       chip('Son claras o tengo canas',function(){rec('henna','mis cejas son claras o tienen canas',['Para un vello claro o con canas, el <strong>diseño con henna</strong>: dibujamos la forma y damos color al vello y a la piel, en un tono mezclado para ti.','Es temporal: unos días en la piel y varias semanas en el vello. Desde 30 €.']);}),
-      inicio],1);}
+      inicio]);}
     function rec(k,yo,msgs){var t=T[k];
-      say(msgs,acts([[t.b,function(){book();}]]),[chip('Tengo dudas sobre '+t.c,function(){dudas(k);}),chip('Prefiero que me valoréis',function(){wa('Hola, '+yo+' y creo que me encaja '+t.s+'. ¿Me podéis valorar? Os mando una foto de mis cejas con luz natural.');}),inicio],1);}
-    function dudasQue(){say(['¿Sobre qué tratamiento?'],null,[chip('Micropigmentación',function(){dudas('micro');}),chip('Laminado',function(){dudas('lam');}),chip('Henna',function(){dudas('henna');}),inicio],2);}
+      say(msgs,acts([[t.b,function(){book();}]]),[chip('Tengo dudas sobre '+t.c,function(){dudas(k);}),chip('Prefiero que me valoréis',function(){wa('Hola, '+yo+' y creo que me encaja '+t.s+'. ¿Me podéis valorar? Os mando una foto de mis cejas con luz natural.');}),inicio]);}
+    function dudasQue(){say(['¿Sobre qué tratamiento?'],null,[chip('Micropigmentación',function(){dudas('micro');}),chip('Laminado',function(){dudas('lam');}),chip('Henna',function(){dudas('henna');}),inicio]);}
     function dudas(k,again){say([again?'¿Qué más quieres saber?':'Pregunta sin miedo. Estas son las dudas que más nos llegan sobre '+T[k].s+':'],null,
-      DU[k].map(function(d){return chip(d[0],function(){say(d[1],null,[chip('Otra duda',function(){dudas(k,true);}),chip('Quiero reservar',function(){reservar(k);}),inicio],2);});}).concat([inicio]),2);}
+      DU[k].map(function(d){return chip(d[0],function(){say(d[1],null,[chip('Otra duda',function(){dudas(k,true);}),chip('Quiero reservar',function(){reservar(k);}),inicio]);});}).concat([inicio]));}
     function precios(){say(['Estos son nuestros precios de partida:<ul class="cd-pr"><li><span>Micropigmentación</span><b><small>desde</small>225 €</b></li><li><span>Laminado</span><b><small>desde</small>35 €</b></li><li><span>Diseño con henna</span><b><small>desde</small>30 €</b></li></ul>','El precio de cada servicio lo ves al elegir día y hora, antes de confirmar.'],
-      acts([['Reservar cita',function(){book();}]]),[chip('Ayúdame a elegir',elegir),inicio],1);}
-    function otra(){say(['Claro, dinos.'],null,[chip('Dónde estáis y horario',function(){say(['Estamos en la <strong>calle de San Vicente Mártir, 85</strong>, en el centro de Valencia.','Abrimos de lunes a viernes de 9 a 20 h y los sábados de 10 a 14 h.'],null,[chip('Quiero reservar',function(){reservar();}),inicio],0);}),inicio],0);}
+      acts([['Reservar cita',function(){book();}]]),[chip('Ayúdame a elegir',elegir),inicio]);}
+    function otra(){say(['Claro, dinos.'],null,[chip('Dónde estáis y horario',function(){say(['Estamos en la <strong>calle de San Vicente Mártir, 85</strong>, en el centro de Valencia.','Abrimos de lunes a viernes de 9 a 20 h y los sábados de 10 a 14 h.'],null,[chip('Quiero reservar',function(){reservar();}),inicio]);}),inicio]);}
     var ICAL='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>',
         IWA='<svg viewBox="0 0 24 24"><path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>';
-    function book(){setStep(3);bubble('cd-sys',ICAL+'<span><b>Se abre la agenda.</b> Elige día y hora y reserva sola.</span>');setWa('ok');show([chip('Empezar de nuevo',start,'cd-reset')]);}
-    function wa(msg){setStep(3);bubble('cd-sys',IWA+'<span><b>Se abre WhatsApp</b> con el mensaje ya escrito.</span>');var o=ORI[origin];setWa(msg+(o&&o[2]?'\n\n'+o[2]:''));show([chip('Empezar de nuevo',start,'cd-reset')]);}
+    function book(){bubble('cd-sys',ICAL+'<span><b>Se abre la agenda.</b> Elige día y hora y reserva sola.</span>');setWa('ok');show([chip('Empezar de nuevo',start,'cd-reset')]);}
+    function wa(msg){bubble('cd-sys',IWA+'<span><b>Se abre WhatsApp</b> con el mensaje ya escrito.</span>');var o=ORI[origin];setWa(msg+(o&&o[2]?'\n\n'+o[2]:''));show([chip('Empezar de nuevo',start,'cd-reset')]);}
     function setWa(m){if(m===null){wain.innerHTML='<p class="wa-e">Aquí solo llega quien ya ha resuelto sus dudas.</p>';return;}
       if(m==='ok'){wain.innerHTML='<p class="wa-ok"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg>Ha reservado sola. No ha hecho falta escribirte.</p>';return;}
       var d=new Date(),p=document.createElement('p');p.className='wa-b';p.textContent=m;var tm=document.createElement('time');tm.textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);p.appendChild(tm);wain.innerHTML='';wain.appendChild(p);}
@@ -404,7 +396,7 @@
     var f=document.querySelector('.qf');if(!f)return;
     var msgEl=f.querySelector('.qf-msg'),waB=document.getElementById('qf-wa'),emB=document.getElementById('qf-em'),
         ST=['Acabo de terminar mi formación en micropigmentación','Tengo experiencia, pero la agenda me va a rachas','Tengo un estudio consolidado'],
-        FR=['solo me llegan clientas por Instagram','contesto WhatsApp todo el día','tengo clientas que reservan y no vienen','no sé qué me funciona','no consigo diferenciarme'];
+        FR=['si no publico, no me llaman','me comparan por precio','contesto WhatsApp todo el día','reservan y no vienen','no vuelven','no sé qué me funciona'];
     function list(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];}
     function build(){
       var st=f.querySelector('input[name=st]:checked'),fr=[].map.call(f.querySelectorAll('input[name=fr]:checked'),function(i){return FR[+i.value];}),
@@ -417,8 +409,6 @@
       emB.href='mailto:info@silenceclub.es?subject='+encodeURIComponent('Diagnóstico gratis'+(n?' · '+n:''))+'&body='+encodeURIComponent(m);
     }
     f.addEventListener('input',build);f.addEventListener('change',build);f.addEventListener('submit',function(e){e.preventDefault();});
-    /* "Esta soy yo" en los perfiles: marca su momento en el formulario */
-    [].forEach.call(document.querySelectorAll('[data-st]'),function(a){a.addEventListener('click',function(){var r=f.querySelector('input[name=st][value="'+a.getAttribute('data-st')+'"]');if(r){r.checked=true;build();}});});
     build();
   })();
 
