@@ -79,6 +79,7 @@ nav ul a.cta{color:var(--tinta);border-bottom:1px solid var(--tinta);padding-bot
 .hero .pitch{grid-column:7/span 6;max-width:34em;margin-top:14px}
 .hero .pitch .hook{font-size:clamp(23px,2.3vw,31px);font-weight:450;line-height:1.26;letter-spacing:-.018em;color:var(--tinta);text-wrap:pretty}
 .hook-2{display:block;margin-top:.35em}
+@media (max-width:359px){.hero .pitch .hook{font-size:21px}}
 .nw{white-space:nowrap}
 .hand{position:relative;white-space:nowrap}
 .hand svg{position:absolute;left:-2%;bottom:-.3em;width:104%;height:.48em;overflow:visible;pointer-events:none;fill:var(--ac);opacity:.9;clip-path:inset(0 100% 0 0);animation:hand .85s cubic-bezier(.6,0,.3,1) 1.5s forwards}
@@ -138,15 +139,13 @@ section.block{padding:clamp(80px,11vw,152px) 0}
 .ico .f,.ico.fl{fill:currentColor;stroke:none}
 
 /* Lo que te frena: cada bloque, el dolor en boca de la clienta, lo que gana y una imagen.
-   Texto a la izquierda e imagen a la derecha; .r los cruza; .wide pone la imagen debajo, a todo el ancho */
+   Texto a la izquierda e imagen a la derecha; .r los cruza */
 section.block.pain{padding:clamp(64px,8vw,116px) 0}
 section.pain+section.pain{padding-top:0}
 .pn-t{grid-column:1/span 5;grid-row:1;align-self:center}
 .pn-v{grid-column:7/span 6;grid-row:1;align-self:center;min-width:0}
 .pain.r .pn-t{grid-column:8/span 5}
 .pain.r .pn-v{grid-column:1/span 6}
-.pain.wide .pn-t{grid-column:1/span 8}
-.pain.wide .pn-v{grid-column:1/-1;grid-row:2}
 .pain .h2{font-size:clamp(32px,3.7vw,52px)}
 /* Primero, lo que hacemos (en la práctica); después, lo que gana: la línea que suena y se calla, y el valor */
 .do{margin-top:22px;max-width:31em;font-size:clamp(17px,1.35vw,18.5px);line-height:1.55;color:var(--grafito);text-wrap:pretty}
@@ -176,7 +175,6 @@ section.pain+section.pain{padding-top:0}
 .ch-t{justify-self:end;display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--linea);font:500 12.5px/1 var(--sans);color:var(--grafito);white-space:nowrap}
 .ch.sig .ch-t{background:var(--ac-t);box-shadow:inset 0 0 0 1px var(--ac-b);color:var(--ac)}
 .ch.ig .ch-n{color:var(--grafito)}
-.mix-n{margin-top:12px;font-size:13.5px;line-height:1.4;color:var(--grafito)}
 /* 02 · Cómo te eligen: lo de siempre (la misma foto de una ceja antes y después, la misma nota, la misma frase) se apaga
    y, delante, una marca: la de Bela, con su portada, su mensaje y su método */
 .eleg{position:relative;width:100%;max-width:560px;margin:0 auto}
@@ -184,7 +182,7 @@ section.pain+section.pain{padding-top:0}
 .srp-q .ico{width:15px;height:15px}
 .eg-st{position:relative}
 .eq{display:flex;justify-content:space-between}
-.eq ul{display:grid;align-content:start;gap:12px;width:29%;margin:0;padding:0;list-style:none}
+.eq ul{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:12px;width:29%;margin:0;padding:0;list-style:none}
 .eq ul+ul{padding-top:9%}
 .eq li{padding:6px 6px 9px;border-radius:14px;background:var(--papel);box-shadow:inset 0 0 0 1px var(--linea),0 18px 34px -26px rgba(30,26,31,.35);transition:opacity .5s ease,transform .6s cubic-bezier(.3,.8,.3,1),filter 1s ease;transition-delay:calc(var(--i)*.12s)}
 .eb{display:block;width:100%;height:auto;border-radius:9px}
@@ -267,18 +265,35 @@ section.pain+section.pain{padding-top:0}
 .bk-tap{position:absolute;left:0;top:0;z-index:3;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:rgba(30,26,31,.18);box-shadow:0 0 0 1px rgba(255,255,255,.7) inset;opacity:0;pointer-events:none;transition:transform .6s cubic-bezier(.45,0,.2,1),opacity .3s}
 .bk-tap.on{opacity:1}
 .bk-tap.hit{animation:tap .35s ease}
-/* 05 · Vuelven: el año de una clienta como línea de sonido, con sus momentos */
-.yr{margin-top:clamp(40px,5vw,64px);color:var(--ac)}
-.yr svg{display:block;width:100%;height:40px;overflow:visible}
-.yr path{fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.85}
-.yr ol{display:grid;grid-template-columns:repeat(5,1fr);gap:0 16px;margin:14px 0 0;padding:0;list-style:none}
-.yr li{text-align:center;transition:opacity .7s ease,transform .7s cubic-bezier(.3,.8,.3,1);transition-delay:var(--d,0s)}
-.yr li b{display:block;font:600 11.5px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--grafito)}
-.yr li span{display:block;margin-top:6px;font-size:16px;line-height:1.3;color:var(--tinta);text-wrap:balance}
-.yr.wait li{opacity:0;transform:translateY(-4px)}
-/* El mensaje que le llega en cada momento (email o aviso) */
-.msg{display:flex;align-items:flex-start;gap:8px;max-width:15.5em;margin:14px auto 0;padding:9px 12px;border-radius:13px;background:var(--papel);box-shadow:inset 0 0 0 1px var(--linea),0 12px 22px -18px rgba(30,26,31,.45);font-size:13.5px;line-height:1.35;color:var(--tinta);text-align:left;quotes:none}
-.msg .ico{width:15px;height:15px;margin-top:1px;color:var(--ac)}
+/* 05 · Vuelven: la ficha de una clienta. La línea viaja de un momento al siguiente con un poco de ruido y se calma; sale el aviso y ella vuelve (se enciende su punto) */
+.cy{position:relative;max-width:520px;margin:0 auto;padding:22px 22px 20px;border-radius:26px;background:var(--papel);background-image:radial-gradient(70% 60% at 0 0,rgba(210,125,134,.14),transparent 62%),radial-gradient(60% 50% at 100% 100%,rgba(243,198,177,.2),transparent 62%);box-shadow:inset 0 0 0 1px var(--linea),0 34px 64px -36px rgba(74,10,25,.42)}
+.cy-h{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--linea)}
+.cy-h b{font:400 23px/1 var(--serif);font-variation-settings:"SOFT" 100;letter-spacing:-.015em}
+.cy-h small{margin-left:auto;padding:2px 9px;border:1px solid var(--linea);border-radius:999px;font-size:11.5px;color:var(--grafito)}
+.cy-m{position:relative;height:78px;margin-top:14px}
+.cy-b{position:absolute;bottom:12px;left:var(--x);display:flex;align-items:flex-start;gap:8px;width:max-content;max-width:min(15.5em,76%);margin:0;padding:9px 12px;border-radius:13px;background:#fff;box-shadow:inset 0 0 0 1px var(--linea),0 14px 24px -16px rgba(74,10,25,.4);font-size:13.5px;line-height:1.35;color:var(--tinta);opacity:0;transform:translate(calc(var(--a)*-1),8px) scale(.96);transform-origin:var(--a) 100%;transition:opacity .4s ease,transform .5s cubic-bezier(.3,.8,.3,1)}
+.cy-b::after{content:"";position:absolute;left:var(--a);bottom:-5px;width:10px;height:10px;margin-left:-5px;background:#fff;box-shadow:1px 1px 0 0 var(--linea);transform:rotate(45deg)}
+.cy-b .ico{width:15px;height:15px;margin-top:1px;color:var(--ac)}
+.cy-b.on{opacity:1;transform:translate(calc(var(--a)*-1),0) scale(1)}
+.cy-l{position:relative;height:40px}
+.cy-l>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cy-l>svg path{fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.cy-l .bs{stroke:var(--linea)}
+.cy-l .lt{stroke:var(--ac);transition:opacity .45s}
+.cy.rs .cy-l .lt{opacity:0}
+.cy-tip{position:absolute;left:12.5%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 4px var(--ac-t)}
+.cy-p{position:absolute;left:var(--x);top:50%;display:grid;place-items:center;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:var(--papel);box-shadow:inset 0 0 0 1.2px var(--linea);color:var(--grafito);transition:background .5s,box-shadow .5s,color .5s}
+.cy-p .ico{width:15px;height:15px;opacity:.7}
+.cy-p.on{background:var(--ac);box-shadow:0 0 0 5px var(--ac-t),0 10px 20px -8px var(--ac-b);color:#fff}
+.cy-p.on .ico{opacity:1}
+.cy-p::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--ac);opacity:0}
+.cy-p.on::after{animation:cyr 1.4s ease-out}
+@keyframes cyr{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.1);opacity:0}}
+.cy-t{display:grid;grid-template-columns:repeat(4,1fr);gap:0 6px;margin:12px 0 0;padding:0;list-style:none}
+.cy-t li{font:600 10.5px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-align:center;color:var(--grafito);text-wrap:balance;transition:color .5s}
+.cy-t li.on{color:var(--tinta)}
+.cy.wait .cy-l,.cy.wait .cy-t,.cy.wait .cy-m{opacity:0}
+.cy-l,.cy-t,.cy-m{transition:opacity .7s ease}
 /* 06 · Cómo lo mides: el panel automático de Silence, con el tono del estudio (ejemplo, sin cifras) */
 .pnl{position:relative;max-width:520px;margin:0 auto;padding:22px 22px 16px;border-radius:26px;background:var(--papel);background-image:radial-gradient(80% 60% at 100% 0,rgba(210,125,134,.16),transparent 62%),radial-gradient(60% 50% at 0 100%,rgba(243,198,177,.2),transparent 62%);box-shadow:inset 0 0 0 1px var(--linea),0 34px 64px -36px rgba(74,10,25,.42)}
 .pnl-h{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--linea)}
@@ -647,7 +662,7 @@ section.bela{padding:clamp(88px,11vw,150px) 0;background:var(--bur);color:var(--
   .hero .pitch{margin-top:30px}
   .eco-t,.eco-r{grid-column:1/-1}
   .eco-r{justify-self:center;max-width:480px;margin-top:32px}
-  .pn-t,.pn-v,.pain.r .pn-t,.pain.r .pn-v,.pain.wide .pn-t,.svc-l,.fv{grid-column:1/-1}
+  .pn-t,.pn-v,.pain.r .pn-t,.pain.r .pn-v,.svc-l,.fv{grid-column:1/-1}
   .pn-t,.pain.r .pn-t{grid-row:1}
   .pn-v,.pain.r .pn-v{grid-row:2;margin-top:clamp(32px,6vw,44px)}
   .fv{margin-top:48px}
@@ -671,14 +686,6 @@ section.bela{padding:clamp(88px,11vw,150px) 0;background:var(--bur);color:var(--
   .ch{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:14px 0 10px}
   .ch-w{grid-column:1/-1;grid-row:2;height:28px}
   .ch-t{grid-column:2;grid-row:1;align-self:start}
-  .yr svg{display:none}
-  .yr ol{grid-template-columns:1fr;gap:0;position:relative;padding-left:26px}
-  .yr ol::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1.3px;background:currentColor;opacity:.5}
-  .yr li{position:relative;text-align:left;padding:0 0 18px}
-  .yr li::before{content:"";position:absolute;left:-26px;top:3px;width:11px;height:11px;border-radius:50%;background:var(--niebla);box-shadow:inset 0 0 0 1.3px currentColor}
-  .yr li b{color:var(--ac)}
-  .yr li span{margin-top:4px}
-  .msg{margin:10px 0 0}
   .qf-f{grid-template-columns:1fr}
   .qf-go .btn{flex:1 1 100%}
 }

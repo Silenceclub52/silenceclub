@@ -388,16 +388,25 @@
     whileSeen(bk,function(v){vis=v;clearTimeout(tm);if(v)step();},{threshold:.5});
   })();
 
-  /* 05 · El año de una clienta: la línea suena y se calma dejando una montañita en cada momento; aparecen los momentos */
+  /* 05 · Vuelven: la línea viaja de un momento al siguiente con un poco de ruido y se calma al llegar;
+     sale el aviso y la clienta vuelve (se enciende su punto). En bucle mientras se ve */
   (function(){
-    var yr=document.querySelector('.yr');if(!yr)return;
-    var yp=yr.querySelector('path'),YB=28,YH=16,YS=26,M=[120,360,600,840,1080];
-    function hills(x){var h=0;for(var m=0;m<5;m++){var d=x-M[m];h+=Math.exp(-d*d/(2*YS*YS));}return h;}
-    function ypath(t,p,A){var d='';for(var x=0;x<=1200;x+=6){var e=Math.sin(Math.PI*x/1200),n=Math.sin(x*.018-t*7)*.45+Math.sin(x*.047+t*11)*.3+Math.sin(x*.113-t*19)*.25;d+=(x?'L':'M')+x+' '+(YB-p*YH*hills(x)+A*e*n).toFixed(2);}return d;}
-    if(reduce||!IO){yp.setAttribute('d',ypath(0,1,0));yr.classList.remove('wait');return;}
-    onSee(yr,function(){var t0=performance.now(),T=2.6;
-      (function f(){var t=(performance.now()-t0)/1000,q=Math.min(1,t/T),k=1-q,A=14*k*k,p=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;yp.setAttribute('d',ypath(t,p,A));
-        if(q>.55)yr.classList.remove('wait');if(q<1)requestAnimationFrame(f);})();},{rootMargin:'0px 0px -15% 0px',threshold:.25});
+    var cy=document.querySelector('.cy');if(!cy)return;
+    var lt=cy.querySelector('.lt'),tip=cy.querySelector('.cy-tip'),P=cy.querySelectorAll('.cy-p'),L=cy.querySelectorAll('.cy-t li'),B=cy.querySelectorAll('.cy-b'),
+        S=[50,150,250,350],YB=20,C=11800,raf=0,t0=0,last='';
+    function line(x1,t,A){var d='M0 '+YB;for(var x=4;x<x1;x+=4){var w=Math.exp(-Math.pow((x-x1)/30,2)),n=Math.sin(x*.21-t*19)*.55+Math.sin(x*.47+t*27)*.45;d+='L'+x+' '+(YB+A*w*n).toFixed(2);}return d+'L'+x1.toFixed(1)+' '+YB;}
+    function show(k,b,rs){var key=k+','+b+','+rs;if(key===last)return;last=key;cy.classList.toggle('rs',rs);
+      for(var i=0;i<4;i++){P[i].classList.toggle('on',i<=k);L[i].classList.toggle('on',i<=k);if(i)B[i-1].classList.toggle('on',i===b);}}
+    function draw(x,A,t){lt.setAttribute('d',line(x,t,A));tip.style.left=x/4+'%';}
+    if(reduce||!IO){draw(S[3],0,0);show(3,3,false);cy.classList.remove('wait');return;}
+    function f(now){var e=(now-t0)%C,x=S[0],A=0,k=0,b=0;
+      for(var i=1;i<4;i++){var s=800+(i-1)*3000,u=(e-s)/1100;
+        if(u>=1){x=S[i];b=i;if(e-s>1550)k=i;continue;}
+        if(u>0){var v=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;x=S[i-1]+(S[i]-S[i-1])*v;A=8*Math.sin(Math.PI*u);}
+        break;}
+      var rs=e>C-700;if(rs){k=0;b=0;}
+      draw(x,A,now/1000);show(k,b,rs);raf=requestAnimationFrame(f);}
+    whileSeen(cy,function(v){cancelAnimationFrame(raf);if(v){cy.classList.remove('wait');last='';t0=performance.now();raf=requestAnimationFrame(f);}},{threshold:.35});
   })();
 
   /* 06 · El panel (ejemplo): la curva de la semana se dibuja hasta hoy, llegan las fuentes y lo que te dice */

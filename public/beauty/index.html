@@ -117,6 +117,7 @@ nav ul a.cta{color:var(--tinta);border-bottom:1px solid var(--tinta);padding-bot
 .hero .pitch{grid-column:7/span 6;max-width:34em;margin-top:14px}
 .hero .pitch .hook{font-size:clamp(23px,2.3vw,31px);font-weight:450;line-height:1.26;letter-spacing:-.018em;color:var(--tinta);text-wrap:pretty}
 .hook-2{display:block;margin-top:.35em}
+@media (max-width:359px){.hero .pitch .hook{font-size:21px}}
 .nw{white-space:nowrap}
 .hand{position:relative;white-space:nowrap}
 .hand svg{position:absolute;left:-2%;bottom:-.3em;width:104%;height:.48em;overflow:visible;pointer-events:none;fill:var(--ac);opacity:.9;clip-path:inset(0 100% 0 0);animation:hand .85s cubic-bezier(.6,0,.3,1) 1.5s forwards}
@@ -176,15 +177,13 @@ section.block{padding:clamp(80px,11vw,152px) 0}
 .ico .f,.ico.fl{fill:currentColor;stroke:none}
 
 /* Lo que te frena: cada bloque, el dolor en boca de la clienta, lo que gana y una imagen.
-   Texto a la izquierda e imagen a la derecha; .r los cruza; .wide pone la imagen debajo, a todo el ancho */
+   Texto a la izquierda e imagen a la derecha; .r los cruza */
 section.block.pain{padding:clamp(64px,8vw,116px) 0}
 section.pain+section.pain{padding-top:0}
 .pn-t{grid-column:1/span 5;grid-row:1;align-self:center}
 .pn-v{grid-column:7/span 6;grid-row:1;align-self:center;min-width:0}
 .pain.r .pn-t{grid-column:8/span 5}
 .pain.r .pn-v{grid-column:1/span 6}
-.pain.wide .pn-t{grid-column:1/span 8}
-.pain.wide .pn-v{grid-column:1/-1;grid-row:2}
 .pain .h2{font-size:clamp(32px,3.7vw,52px)}
 /* Primero, lo que hacemos (en la práctica); después, lo que gana: la línea que suena y se calla, y el valor */
 .do{margin-top:22px;max-width:31em;font-size:clamp(17px,1.35vw,18.5px);line-height:1.55;color:var(--grafito);text-wrap:pretty}
@@ -214,7 +213,6 @@ section.pain+section.pain{padding-top:0}
 .ch-t{justify-self:end;display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--linea);font:500 12.5px/1 var(--sans);color:var(--grafito);white-space:nowrap}
 .ch.sig .ch-t{background:var(--ac-t);box-shadow:inset 0 0 0 1px var(--ac-b);color:var(--ac)}
 .ch.ig .ch-n{color:var(--grafito)}
-.mix-n{margin-top:12px;font-size:13.5px;line-height:1.4;color:var(--grafito)}
 /* 02 · Cómo te eligen: lo de siempre (la misma foto de una ceja antes y después, la misma nota, la misma frase) se apaga
    y, delante, una marca: la de Bela, con su portada, su mensaje y su método */
 .eleg{position:relative;width:100%;max-width:560px;margin:0 auto}
@@ -222,7 +220,7 @@ section.pain+section.pain{padding-top:0}
 .srp-q .ico{width:15px;height:15px}
 .eg-st{position:relative}
 .eq{display:flex;justify-content:space-between}
-.eq ul{display:grid;align-content:start;gap:12px;width:29%;margin:0;padding:0;list-style:none}
+.eq ul{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:12px;width:29%;margin:0;padding:0;list-style:none}
 .eq ul+ul{padding-top:9%}
 .eq li{padding:6px 6px 9px;border-radius:14px;background:var(--papel);box-shadow:inset 0 0 0 1px var(--linea),0 18px 34px -26px rgba(30,26,31,.35);transition:opacity .5s ease,transform .6s cubic-bezier(.3,.8,.3,1),filter 1s ease;transition-delay:calc(var(--i)*.12s)}
 .eb{display:block;width:100%;height:auto;border-radius:9px}
@@ -305,18 +303,35 @@ section.pain+section.pain{padding-top:0}
 .bk-tap{position:absolute;left:0;top:0;z-index:3;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:rgba(30,26,31,.18);box-shadow:0 0 0 1px rgba(255,255,255,.7) inset;opacity:0;pointer-events:none;transition:transform .6s cubic-bezier(.45,0,.2,1),opacity .3s}
 .bk-tap.on{opacity:1}
 .bk-tap.hit{animation:tap .35s ease}
-/* 05 · Vuelven: el año de una clienta como línea de sonido, con sus momentos */
-.yr{margin-top:clamp(40px,5vw,64px);color:var(--ac)}
-.yr svg{display:block;width:100%;height:40px;overflow:visible}
-.yr path{fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.85}
-.yr ol{display:grid;grid-template-columns:repeat(5,1fr);gap:0 16px;margin:14px 0 0;padding:0;list-style:none}
-.yr li{text-align:center;transition:opacity .7s ease,transform .7s cubic-bezier(.3,.8,.3,1);transition-delay:var(--d,0s)}
-.yr li b{display:block;font:600 11.5px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--grafito)}
-.yr li span{display:block;margin-top:6px;font-size:16px;line-height:1.3;color:var(--tinta);text-wrap:balance}
-.yr.wait li{opacity:0;transform:translateY(-4px)}
-/* El mensaje que le llega en cada momento (email o aviso) */
-.msg{display:flex;align-items:flex-start;gap:8px;max-width:15.5em;margin:14px auto 0;padding:9px 12px;border-radius:13px;background:var(--papel);box-shadow:inset 0 0 0 1px var(--linea),0 12px 22px -18px rgba(30,26,31,.45);font-size:13.5px;line-height:1.35;color:var(--tinta);text-align:left;quotes:none}
-.msg .ico{width:15px;height:15px;margin-top:1px;color:var(--ac)}
+/* 05 · Vuelven: la ficha de una clienta. La línea viaja de un momento al siguiente con un poco de ruido y se calma; sale el aviso y ella vuelve (se enciende su punto) */
+.cy{position:relative;max-width:520px;margin:0 auto;padding:22px 22px 20px;border-radius:26px;background:var(--papel);background-image:radial-gradient(70% 60% at 0 0,rgba(210,125,134,.14),transparent 62%),radial-gradient(60% 50% at 100% 100%,rgba(243,198,177,.2),transparent 62%);box-shadow:inset 0 0 0 1px var(--linea),0 34px 64px -36px rgba(74,10,25,.42)}
+.cy-h{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--linea)}
+.cy-h b{font:400 23px/1 var(--serif);font-variation-settings:"SOFT" 100;letter-spacing:-.015em}
+.cy-h small{margin-left:auto;padding:2px 9px;border:1px solid var(--linea);border-radius:999px;font-size:11.5px;color:var(--grafito)}
+.cy-m{position:relative;height:78px;margin-top:14px}
+.cy-b{position:absolute;bottom:12px;left:var(--x);display:flex;align-items:flex-start;gap:8px;width:max-content;max-width:min(15.5em,76%);margin:0;padding:9px 12px;border-radius:13px;background:#fff;box-shadow:inset 0 0 0 1px var(--linea),0 14px 24px -16px rgba(74,10,25,.4);font-size:13.5px;line-height:1.35;color:var(--tinta);opacity:0;transform:translate(calc(var(--a)*-1),8px) scale(.96);transform-origin:var(--a) 100%;transition:opacity .4s ease,transform .5s cubic-bezier(.3,.8,.3,1)}
+.cy-b::after{content:"";position:absolute;left:var(--a);bottom:-5px;width:10px;height:10px;margin-left:-5px;background:#fff;box-shadow:1px 1px 0 0 var(--linea);transform:rotate(45deg)}
+.cy-b .ico{width:15px;height:15px;margin-top:1px;color:var(--ac)}
+.cy-b.on{opacity:1;transform:translate(calc(var(--a)*-1),0) scale(1)}
+.cy-l{position:relative;height:40px}
+.cy-l>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cy-l>svg path{fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.cy-l .bs{stroke:var(--linea)}
+.cy-l .lt{stroke:var(--ac);transition:opacity .45s}
+.cy.rs .cy-l .lt{opacity:0}
+.cy-tip{position:absolute;left:12.5%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 4px var(--ac-t)}
+.cy-p{position:absolute;left:var(--x);top:50%;display:grid;place-items:center;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:var(--papel);box-shadow:inset 0 0 0 1.2px var(--linea);color:var(--grafito);transition:background .5s,box-shadow .5s,color .5s}
+.cy-p .ico{width:15px;height:15px;opacity:.7}
+.cy-p.on{background:var(--ac);box-shadow:0 0 0 5px var(--ac-t),0 10px 20px -8px var(--ac-b);color:#fff}
+.cy-p.on .ico{opacity:1}
+.cy-p::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--ac);opacity:0}
+.cy-p.on::after{animation:cyr 1.4s ease-out}
+@keyframes cyr{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.1);opacity:0}}
+.cy-t{display:grid;grid-template-columns:repeat(4,1fr);gap:0 6px;margin:12px 0 0;padding:0;list-style:none}
+.cy-t li{font:600 10.5px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-align:center;color:var(--grafito);text-wrap:balance;transition:color .5s}
+.cy-t li.on{color:var(--tinta)}
+.cy.wait .cy-l,.cy.wait .cy-t,.cy.wait .cy-m{opacity:0}
+.cy-l,.cy-t,.cy-m{transition:opacity .7s ease}
 /* 06 · Cómo lo mides: el panel automático de Silence, con el tono del estudio (ejemplo, sin cifras) */
 .pnl{position:relative;max-width:520px;margin:0 auto;padding:22px 22px 16px;border-radius:26px;background:var(--papel);background-image:radial-gradient(80% 60% at 100% 0,rgba(210,125,134,.16),transparent 62%),radial-gradient(60% 50% at 0 100%,rgba(243,198,177,.2),transparent 62%);box-shadow:inset 0 0 0 1px var(--linea),0 34px 64px -36px rgba(74,10,25,.42)}
 .pnl-h{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--linea)}
@@ -685,7 +700,7 @@ section.bela{padding:clamp(88px,11vw,150px) 0;background:var(--bur);color:var(--
   .hero .pitch{margin-top:30px}
   .eco-t,.eco-r{grid-column:1/-1}
   .eco-r{justify-self:center;max-width:480px;margin-top:32px}
-  .pn-t,.pn-v,.pain.r .pn-t,.pain.r .pn-v,.pain.wide .pn-t,.svc-l,.fv{grid-column:1/-1}
+  .pn-t,.pn-v,.pain.r .pn-t,.pain.r .pn-v,.svc-l,.fv{grid-column:1/-1}
   .pn-t,.pain.r .pn-t{grid-row:1}
   .pn-v,.pain.r .pn-v{grid-row:2;margin-top:clamp(32px,6vw,44px)}
   .fv{margin-top:48px}
@@ -709,14 +724,6 @@ section.bela{padding:clamp(88px,11vw,150px) 0;background:var(--bur);color:var(--
   .ch{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:14px 0 10px}
   .ch-w{grid-column:1/-1;grid-row:2;height:28px}
   .ch-t{grid-column:2;grid-row:1;align-self:start}
-  .yr svg{display:none}
-  .yr ol{grid-template-columns:1fr;gap:0;position:relative;padding-left:26px}
-  .yr ol::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1.3px;background:currentColor;opacity:.5}
-  .yr li{position:relative;text-align:left;padding:0 0 18px}
-  .yr li::before{content:"";position:absolute;left:-26px;top:3px;width:11px;height:11px;border-radius:50%;background:var(--niebla);box-shadow:inset 0 0 0 1.3px currentColor}
-  .yr li b{color:var(--ac)}
-  .yr li span{margin-top:4px}
-  .msg{margin:10px 0 0}
   .qf-f{grid-template-columns:1fr}
   .qf-go .btn{flex:1 1 100%}
 }
@@ -805,7 +812,6 @@ section.bela{padding:clamp(88px,11vw,150px) 0;background:var(--bur);color:var(--
         <li class="ch sig" data-n=".1" data-p="1"><span><span class="ch-n"><svg class="ico fl" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Google</span><span class="ch-q" data-q="micropigmentación de cejas en Valencia"></span></span><canvas class="ch-w" aria-hidden="true"></canvas><span class="ch-t">Busca para reservar</span></li>
         <li class="ch sig" data-n=".06" data-p="1"><span><span class="ch-n"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3.5c.6 4.4 2.3 6.1 6.7 6.7-4.4.6-6.1 2.3-6.7 6.7-.6-4.4-2.3-6.1-6.7-6.7 4.4-.6 6.1-2.3 6.7-6.7z"/><path d="M18 14.6c.3 2 1 2.7 3 3-2 .3-2.7 1-3 3-.3-2-1-2.7-3-3 2-.3 2.7-1 3-3z"/></svg>ChatGPT · Gemini · Claude</span><span class="ch-q" data-q="¿Dónde me hago la micro de cejas en Valencia?"></span></span><canvas class="ch-w" aria-hidden="true"></canvas><span class="ch-t">Aún hay hueco</span></li>
       </ul>
-      <p class="mix-n">Cuantas más compiten por la misma clienta, más ruido.</p>
     </div>
   </div>
 </section>
@@ -888,7 +894,7 @@ section.bela{padding:clamp(88px,11vw,150px) 0;background:var(--bur);color:var(--
   </div>
 </section>
 
-<section class="block pain wide" id="vuelven">
+<section class="block pain" id="vuelven">
   <div class="wrap grid">
     <div class="pn-t">
       <p class="eyebrow"><b>05</b>Cómo vuelven</p>
@@ -897,21 +903,25 @@ section.bela{padding:clamp(88px,11vw,150px) 0;background:var(--bur);color:var(--
       <div class="gain"><p class="gk"><svg class="calm" viewBox="0 0 132 20" aria-hidden="true"><path d="M0 10H116"/><g transform="translate(125 10)"><circle r="5"/><path d="M0-5a5 5 0 0 1 0 10z"/></g></svg>Lo que ganas</p><p class="gv">Una clienta que vuelve cuesta menos que una nueva.</p></div>
     </div>
     <div class="pn-v">
-      <div class="yr wait" role="img" aria-label="El año de una clienta: su cita; al día siguiente, un email para su reseña; tras cicatrizar, el aviso del repaso; a los meses, un email para probar otro tratamiento; al año, el aviso de su mantenimiento">
-      <svg viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28H1200"/></svg>
-      <ol aria-hidden="true">
-        <li style="--d:0s"><b>Tu cita</b><span>La primera sesión</span></li>
-        <li style="--d:.12s"><b>Al día siguiente</b><span>Te deja su reseña</span><q class="msg"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7.2l7.5 5.6 7.5-5.6"/></svg>¿Qué tal tus cejas? Cuéntanoslo en Google.</q></li>
-        <li style="--d:.24s"><b>Tras cicatrizar</b><span>Vuelve al repaso</span><q class="msg"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 16.5v-5.2a5.5 5.5 0 0 1 11 0v5.2l1.5 1.7H5z"/><path d="M10.2 20.6a1.9 1.9 0 0 0 3.6 0"/></svg>Te toca el repaso. Elige día aquí.</q></li>
-        <li style="--d:.36s"><b>A los meses</b><span>Prueba otro tratamiento</span><q class="msg"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7.2l7.5 5.6 7.5-5.6"/></svg>¿Y si pruebas el laminado?</q></li>
-        <li style="--d:.48s"><b>Al año</b><span>Su mantenimiento</span><q class="msg"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 16.5v-5.2a5.5 5.5 0 0 1 11 0v5.2l1.5 1.7H5z"/><path d="M10.2 20.6a1.9 1.9 0 0 0 3.6 0"/></svg>Es momento de tu mantenimiento.</q></li>
-      </ol>
-    </div>
+      <div class="cy wait" role="img" aria-label="Ejemplo: tras su cita, a tu clienta le llega sola un email para su reseña al día siguiente, el aviso del repaso tras cicatrizar y el de su mantenimiento al año, y vuelve">
+        <div class="cy-h" aria-hidden="true"><b>Tu clienta</b><small>Ejemplo</small></div>
+        <div class="cy-m" aria-hidden="true">
+          <p class="cy-b" style="--x:37.5%;--a:34%"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7.2l7.5 5.6 7.5-5.6"/></svg>¿Qué tal tus cejas? Cuéntanoslo en Google.</p>
+          <p class="cy-b" style="--x:62.5%;--a:58%"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 16.5v-5.2a5.5 5.5 0 0 1 11 0v5.2l1.5 1.7H5z"/><path d="M10.2 20.6a1.9 1.9 0 0 0 3.6 0"/></svg>Te toca el repaso. Elige día aquí.</p>
+          <p class="cy-b" style="--x:87.5%;--a:86%"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 16.5v-5.2a5.5 5.5 0 0 1 11 0v5.2l1.5 1.7H5z"/><path d="M10.2 20.6a1.9 1.9 0 0 0 3.6 0"/></svg>Es momento de tu mantenimiento.</p>
+        </div>
+        <div class="cy-l" aria-hidden="true">
+          <svg viewBox="0 0 400 40" preserveAspectRatio="none"><path class="bs" d="M0 20H400"/><path class="lt" d="M0 20H50"/></svg>
+          <i class="cy-tip"></i>
+          <span class="cy-p on" style="--x:12.5%"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9.2 14.9l2 2 3.8-3.9"/></svg></span><span class="cy-p" style="--x:37.5%"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.3l2.3 4.7 5.2.8-3.8 3.6.9 5.2L12 16.1l-4.6 2.5.9-5.2-3.8-3.6 5.2-.8z"/></svg></span><span class="cy-p" style="--x:62.5%"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 11.2a6.9 6.9 0 0 1 12.2-3.9l1.4 1.6"/><path d="M18.8 4.6v4.3h-4.3"/><path d="M18.8 12.8a6.9 6.9 0 0 1-12.2 3.9l-1.4-1.6"/><path d="M5.2 19.4v-4.3h4.3"/></svg></span><span class="cy-p" style="--x:87.5%"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 11.2a6.9 6.9 0 0 1 12.2-3.9l1.4 1.6"/><path d="M18.8 4.6v4.3h-4.3"/><path d="M18.8 12.8a6.9 6.9 0 0 1-12.2 3.9l-1.4-1.6"/><path d="M5.2 19.4v-4.3h4.3"/></svg></span>
+        </div>
+        <ol class="cy-t" aria-hidden="true"><li class="on">Su cita</li><li>Al día siguiente</li><li>Tras cicatrizar</li><li>Al año</li></ol>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="block pain" id="datos">
+<section class="block pain r" id="datos">
   <div class="wrap grid">
     <div class="pn-t">
       <p class="eyebrow"><b>06</b>Cómo lo mides</p>
@@ -1468,16 +1478,25 @@ section.bela{padding:clamp(88px,11vw,150px) 0;background:var(--bur);color:var(--
     whileSeen(bk,function(v){vis=v;clearTimeout(tm);if(v)step();},{threshold:.5});
   })();
 
-  /* 05 · El año de una clienta: la línea suena y se calma dejando una montañita en cada momento; aparecen los momentos */
+  /* 05 · Vuelven: la línea viaja de un momento al siguiente con un poco de ruido y se calma al llegar;
+     sale el aviso y la clienta vuelve (se enciende su punto). En bucle mientras se ve */
   (function(){
-    var yr=document.querySelector('.yr');if(!yr)return;
-    var yp=yr.querySelector('path'),YB=28,YH=16,YS=26,M=[120,360,600,840,1080];
-    function hills(x){var h=0;for(var m=0;m<5;m++){var d=x-M[m];h+=Math.exp(-d*d/(2*YS*YS));}return h;}
-    function ypath(t,p,A){var d='';for(var x=0;x<=1200;x+=6){var e=Math.sin(Math.PI*x/1200),n=Math.sin(x*.018-t*7)*.45+Math.sin(x*.047+t*11)*.3+Math.sin(x*.113-t*19)*.25;d+=(x?'L':'M')+x+' '+(YB-p*YH*hills(x)+A*e*n).toFixed(2);}return d;}
-    if(reduce||!IO){yp.setAttribute('d',ypath(0,1,0));yr.classList.remove('wait');return;}
-    onSee(yr,function(){var t0=performance.now(),T=2.6;
-      (function f(){var t=(performance.now()-t0)/1000,q=Math.min(1,t/T),k=1-q,A=14*k*k,p=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;yp.setAttribute('d',ypath(t,p,A));
-        if(q>.55)yr.classList.remove('wait');if(q<1)requestAnimationFrame(f);})();},{rootMargin:'0px 0px -15% 0px',threshold:.25});
+    var cy=document.querySelector('.cy');if(!cy)return;
+    var lt=cy.querySelector('.lt'),tip=cy.querySelector('.cy-tip'),P=cy.querySelectorAll('.cy-p'),L=cy.querySelectorAll('.cy-t li'),B=cy.querySelectorAll('.cy-b'),
+        S=[50,150,250,350],YB=20,C=11800,raf=0,t0=0,last='';
+    function line(x1,t,A){var d='M0 '+YB;for(var x=4;x<x1;x+=4){var w=Math.exp(-Math.pow((x-x1)/30,2)),n=Math.sin(x*.21-t*19)*.55+Math.sin(x*.47+t*27)*.45;d+='L'+x+' '+(YB+A*w*n).toFixed(2);}return d+'L'+x1.toFixed(1)+' '+YB;}
+    function show(k,b,rs){var key=k+','+b+','+rs;if(key===last)return;last=key;cy.classList.toggle('rs',rs);
+      for(var i=0;i<4;i++){P[i].classList.toggle('on',i<=k);L[i].classList.toggle('on',i<=k);if(i)B[i-1].classList.toggle('on',i===b);}}
+    function draw(x,A,t){lt.setAttribute('d',line(x,t,A));tip.style.left=x/4+'%';}
+    if(reduce||!IO){draw(S[3],0,0);show(3,3,false);cy.classList.remove('wait');return;}
+    function f(now){var e=(now-t0)%C,x=S[0],A=0,k=0,b=0;
+      for(var i=1;i<4;i++){var s=800+(i-1)*3000,u=(e-s)/1100;
+        if(u>=1){x=S[i];b=i;if(e-s>1550)k=i;continue;}
+        if(u>0){var v=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;x=S[i-1]+(S[i]-S[i-1])*v;A=8*Math.sin(Math.PI*u);}
+        break;}
+      var rs=e>C-700;if(rs){k=0;b=0;}
+      draw(x,A,now/1000);show(k,b,rs);raf=requestAnimationFrame(f);}
+    whileSeen(cy,function(v){cancelAnimationFrame(raf);if(v){cy.classList.remove('wait');last='';t0=performance.now();raf=requestAnimationFrame(f);}},{threshold:.35});
   })();
 
   /* 06 · El panel (ejemplo): la curva de la semana se dibuja hasta hoy, llegan las fuentes y lo que te dice */
