@@ -83,6 +83,7 @@ nav ul a.cta{color:var(--tinta);border-bottom:1px solid var(--tinta);padding-bot
 .hand{position:relative;white-space:nowrap}
 .hand svg{position:absolute;left:-2%;bottom:-.3em;width:104%;height:.48em;overflow:visible;pointer-events:none;fill:var(--ac);opacity:.9;clip-path:inset(0 100% 0 0);animation:hand .85s cubic-bezier(.6,0,.3,1) 1.5s forwards}
 @keyframes hand{to{clip-path:inset(0 0 0 0)}}
+.hand.wait svg{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.hand svg{clip-path:none}}
 .hero .actions{display:flex;gap:12px 14px;flex-wrap:wrap;margin-top:36px}
 /* Prueba: el caso real, con su logo */

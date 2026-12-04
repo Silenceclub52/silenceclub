@@ -9,6 +9,10 @@
     return 'rgba('+parseInt(c.slice(1,3),16)+','+parseInt(c.slice(3,5),16)+','+parseInt(c.slice(5,7),16)+','+a+')';}
   function canv(c){var d=Math.min(window.devicePixelRatio||1,2),W=c.clientWidth,H=c.clientHeight;c.width=W*d;c.height=H*d;var g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return {g:g,W:W,H:H};}
 
+  /* El cierre del hero ("Céntrate en micropigmentar."): el subrayado se dibuja cuando la línea se ve entera, no antes (en móviles bajos queda bajo el pliegue) */
+  var hand=document.querySelector('.hero .hand');
+  if(hand&&IO&&!reduce){hand.classList.add('wait');onSee(hand,function(){hand.classList.remove('wait');},{threshold:1});}
+
   /* Pausa las animaciones CSS de lo que no está a la vista (.zz) */
   if(IO){var zo=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('zz',!e.isIntersecting);});},{rootMargin:'120px 0px'});
     [].forEach.call(document.querySelectorAll('main>header,main>section'),function(el){zo.observe(el);});}
