@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Monta public/beauty/index.html a partir de beauty.css, body.html y beauty.js (uso: python3 tools/beauty/build.py).
 - Solo versión de día (sin modo oscuro ni selector).
-- Las dudas salen de una sola lista (FAQ): las preguntas de la franja 'Dudas' y las respuestas del chat de Silence.
+- Las dudas (FAQ) viven en el chat de Silence.
+- El progreso del formulario de la valoración es una ceja pelo a pelo (Hairstroke) que se completa al contestar (BROW).
 - Cormorant Garamond y Hanken Grotesk solo las usan las demos del chat de Bela (sus tipografías reales)."""
 import json, re, html, os
 B = os.path.dirname(os.path.abspath(__file__))
@@ -15,12 +16,12 @@ scdefs = next(l for l in home if l.startswith('<svg class="sc-defs"'))
 
 TITLE = 'Negocio digital para estudios de micropigmentación · Silence Club'
 DESC = ('Marketing digital para estudios de cejas y micropigmentación: web, marca, clientas desde Google e IA, '
-        'chat de dudas y reservas con señal. Caso real: Bela.')
+        'chat de dudas y reserva desde tu web. Caso real: Bela.')
 URL = 'https://silenceclub.es/beauty/'
 OG = 'https://silenceclub.es/img/og-beauty-negocio.jpg'
 OG_ALT = 'Silence Club Beauty. Construimos tu negocio digital de micropigmentación.'
 
-# Dudas: viven en el chat de Silence (con la voz de Jorge). La franja "Dudas" enseña las preguntas y abre el chat en cada una
+# Dudas: viven en el chat de Silence (con la voz de Jorge)
 FAQ = [
  ('¿Necesito saber de marketing?',
   ['No. Te lo explico sin tecnicismos y lo construyo yo.', 'Tú decides con datos claros y sigues a lo tuyo: micropigmentar.']),
@@ -29,7 +30,7 @@ FAQ = [
    'Una web, Google y las IA te traen clientas que ya buscan reservar, aunque ese día no publiques.']),
  ('Uso Booksy, ¿tengo que dejarlo?',
   ['No. Lo conecto a tu web para que reserven sin salir de ella, como en Bela.',
-   'Si más adelante quieres tu propia agenda y tu pasarela de pago, te las monto.']),
+   'Y cuando le toca el repaso, le llega el aviso y reserva ahí mismo, en tu web.']),
  ('¿El chat es un robot con IA?',
   ['No, como este: responde lo que le he enseñado, con tus palabras, sin inventarse nada.',
    'Vemos qué preguntan tus clientas y lo vamos ampliando. Cuando hace falta una persona, abre tu WhatsApp con el mensaje ya escrito.']),
@@ -61,18 +62,48 @@ I.update({
  'I_CAL': ico('<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9.2 14.9l2 2 3.8-3.9"/>'),
  'I_BACK': ico('<path d="M5.2 11.2a6.9 6.9 0 0 1 12.2-3.9l1.4 1.6"/><path d="M18.8 4.6v4.3h-4.3"/><path d="M18.8 12.8a6.9 6.9 0 0 1-12.2 3.9l-1.4-1.6"/><path d="M5.2 19.4v-4.3h4.3"/>'),
  'I_DATA': ico('<path d="M4 19.5h16"/><path d="M5.5 15.5l4-4.6 3.4 2.8 5.2-6"/><circle cx="18.1" cy="7.7" r="1.3"/>'),
- 'I_MAIL': ico('<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7.2l7.5 5.6 7.5-5.6"/>'),
- 'I_STAR': ico('<path d="M12 4.3l2.3 4.7 5.2.8-3.8 3.6.9 5.2L12 16.1l-4.6 2.5.9-5.2-3.8-3.6 5.2-.8z"/>'),
  'I_BELL': ico('<path d="M6.5 16.5v-5.2a5.5 5.5 0 0 1 11 0v5.2l1.5 1.7H5z"/><path d="M10.2 20.6a1.9 1.9 0 0 0 3.6 0"/>'),
- 'I_LINK': ico('<circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8.2 10.9l7.6-3.8M8.2 13.1l7.6 3.8"/>'),
  'I_LOCK': ico('<rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>'),
 })
+
+# La ceja pelo a pelo del formulario: dos bordes (Bézier) y los trazos entre ellos, como en el Hairstroke.
+# Cabeza: trazos casi verticales; cuerpo: en espiga (los de abajo suben, los de arriba bajan); cola: siguen la curva.
+# Tres grupos (g1-g3), uno por pregunta contestada; pathLength=1 para dibujarlos con stroke-dashoffset
+def brow():
+    import math, random
+    def bz(p, t):
+        a, b, c, d = p; u = 1 - t
+        return tuple(u**3*a[k] + 3*u*u*t*b[k] + 3*u*t*t*c[k] + t**3*d[k] for k in (0, 1))
+    U = [(20, 27), (66, 5), (140, -1), (214, 31)]
+    L = [(13, 56), (78, 41), (152, 25), (214, 31)]
+    def pt(t, f):
+        u = bz(U, t); l = bz(L, t); return (l[0] + (u[0]-l[0])*f, l[1] + (u[1]-l[1])*f)
+    rnd = random.Random(7); S = []
+    def add(t, a, b, bend):
+        dx, dy = b[0]-a[0], b[1]-a[1]; n = math.hypot(dx, dy) or 1
+        c = ((a[0]+b[0])/2 - dy/n*bend, (a[1]+b[1])/2 + dx/n*bend)
+        S.append((t, 'M%.1f %.1fQ%.1f %.1f %.1f %.1f' % (a + c + b)))
+    for i in range(11):
+        t = .008 + i*.0145; f0 = .03 + rnd.random()*.1; f1 = .7 + rnd.random()*.25
+        add(t, pt(t, f0), pt(t + .022 + rnd.random()*.015, f1), 1.6 + rnd.random())
+    for i in range(30):
+        t = .165 + i*(.69/30) + rnd.random()*.006
+        add(t, pt(t, .03 + rnd.random()*.08), pt(t + .05 + rnd.random()*.02, .5 + rnd.random()*.2), 1.6 + rnd.random()*.8)
+        add(t + .005, pt(t + .01, .97 - rnd.random()*.06), pt(t + .06 + rnd.random()*.02, .4 + rnd.random()*.16), -1.3 - rnd.random()*.6)
+    for i in range(7):
+        t = .85 + i*.018; add(t, pt(t, .25 + rnd.random()*.5), pt(t + .06, .5), .8)
+    S.sort(); g = [[], [], []]
+    for t, d in S: g[min(2, int(t*3))].append(d)
+    hs = ''.join('<path class="g%d" pathLength="1" style="--d:%d" d="%s"/>' % (k + 1, j, d) for k, grp in enumerate(g) for j, d in enumerate(grp))
+    gh = ''.join('<path d="%s"/>' % d for t, d in S)
+    return ('<svg class="brow" viewBox="0 0 226 66" aria-hidden="true"><path class="gd" d="M15 0V66M132 -6V66M213 14V48M2 62L224 -2"/>'
+            '<g class="gh">' + gh + '</g><g class="hs">' + hs + '</g></svg>')
+I['BROW'] = brow()
 
 css = open(os.path.join(B, 'beauty.css')).read()
 
 body = open(os.path.join(B, 'body.html')).read()
-ask_html = ''.join('<button type="button" class="ask-q" data-chat-q="%d">%s</button>' % (i, html.escape(q, False)) for i, (q, a) in enumerate(FAQ))
-body = body.replace('{{SCDEFS}}', scdefs).replace('{{ASK}}', ask_html)
+body = body.replace('{{SCDEFS}}', scdefs)
 for k, v in I.items():
     body = body.replace('{{%s}}' % k, v)
 left = re.findall(r'\{\{\w+\}\}', body)
@@ -86,7 +117,7 @@ ld = {"@context": "https://schema.org", "@graph": [
   {"@type": "ProfessionalService", "@id": "https://silenceclub.es/#silenceclub", "name": "Silence Club", "url": "https://silenceclub.es/",
    "email": "info@silenceclub.es", "telephone": "+34685775581", "logo": "https://silenceclub.es/icon-512.png", "slogan": "Primero, silencio."},
   {"@type": "Service", "@id": URL + "#servicio", "name": "Negocio digital para estudios de micropigmentación",
-   "serviceType": "Marketing digital, web, captación, chat de dudas, reservas con señal, fidelización y medición para estudios de cejas y micropigmentación",
+   "serviceType": "Marketing digital, web, marca, captación, chat de dudas, reserva desde la web y medición para estudios de cejas y micropigmentación",
    "description": DESC, "url": URL, "provider": {"@id": "https://silenceclub.es/#silenceclub"},
    "areaServed": {"@type": "Country", "name": "España"},
    "audience": {"@type": "BusinessAudience", "name": "Micropigmentadoras, artistas PMU y estudios de belleza"},

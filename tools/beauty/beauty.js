@@ -126,18 +126,18 @@
     },{threshold:.8});
   });
 
-  /* Ecosistema 360º: un anillo de sonido con las seis piezas. Un pulso lo recorre (14 s la vuelta): donde pasa, la línea suena,
+  /* Ecosistema 360º: un anillo de sonido con las cinco piezas. Un pulso lo recorre (14 s la vuelta): donde pasa, la línea suena,
      enciende la pieza y el centro cuenta qué construimos para ella */
   (function(){
     var box=document.querySelector('.eco-r');if(!box)return;
-    var c=box.querySelector('canvas'),N=[].slice.call(box.querySelectorAll('.eco-n')),S=null,t0=performance.now(),vis=false,run=false,hot=-1,R=0,cx=0,cy=0,
+    var c=box.querySelector('canvas'),N=[].slice.call(box.querySelectorAll('.eco-n')),K=N.length,ST=Math.PI*2/K,S=null,t0=performance.now(),vis=false,run=false,hot=-1,R=0,cx=0,cy=0,
         cc=box.querySelector('.eco-c'),ck=cc.querySelector('.eco-ck'),cb=cc.querySelector('.eco-cb'),ctm=0;
     /* Cada pieza, una cápsula sobre el anillo; si no cabe en el ancho (móvil), se mete hacia dentro */
     function size(){S=canv(c);cx=S.W/2;cy=S.H/2;R=S.W*.37;
-      N.forEach(function(n,i){var a=(-90+60*i)*Math.PI/180,h=n.offsetWidth/2+2,x=Math.max(h,Math.min(S.W-h,cx+R*Math.cos(a)));n.style.left=x.toFixed(1)+'px';n.style.top=(cy+R*Math.sin(a)).toFixed(1)+'px';});
+      N.forEach(function(n,i){var a=-Math.PI/2+ST*i,h=n.offsetWidth/2+2,x=Math.max(h,Math.min(S.W-h,cx+R*Math.cos(a)));n.style.left=x.toFixed(1)+'px';n.style.top=(cy+R*Math.sin(a)).toFixed(1)+'px';});
       draw(reduce?0:(performance.now()-t0)/1000);}
     function setHot(i){if(i===hot)return;hot=i;N.forEach(function(n,k){n.classList.toggle('hot',k===i);});
-      cc.classList.add('sw');clearTimeout(ctm);ctm=setTimeout(function(){ck.textContent=i<0?'Tu estudio':N[i].getAttribute('data-k');cb.textContent=i<0?'360º':N[i].getAttribute('data-d');cc.classList.remove('sw');},300);}
+      cc.classList.add('sw');clearTimeout(ctm);ctm=setTimeout(function(){ck.textContent=i<0?'Tu estudio':'Pieza '+N[i].getAttribute('data-n');cb.textContent=i<0?'360º':N[i].getAttribute('data-d');cc.classList.remove('sw');},300);}
     function draw(t){
       var g=S.g,W=S.W,ink=cv('--tinta'),acc=cv('--ac'),lin=cv('--linea'),th0=-Math.PI/2+(reduce?0:(t/14)*Math.PI*2),tau=Math.PI*2;
       g.clearRect(0,0,W,S.H);
@@ -157,7 +157,7 @@
         var px=cx+R*Math.cos(th0),py=cy+R*Math.sin(th0),rg=g.createRadialGradient(px,py,0,px,py,16);rg.addColorStop(0,hx(acc,.55));rg.addColorStop(1,hx(acc,0));
         g.fillStyle=rg;g.beginPath();g.arc(px,py,16,0,tau);g.fill();g.fillStyle=acc;g.beginPath();g.arc(px,py,3.2,0,tau);g.fill();
         /* La pieza encendida: la que acaba de pasar el pulso */
-        var a=((th0+Math.PI/2)%tau+tau)%tau,k=Math.floor((a+.18)/(Math.PI/3))%6,off=a-k*Math.PI/3;setHot(off>-.2&&off<.9?k:-1);
+        var a=((th0+Math.PI/2)%tau+tau)%tau,k=Math.floor((a+.18)/ST)%K,off=a-k*ST;setHot(off>-.2&&off<1.05?k:-1);
       }
     }
     function loop(){if(!vis){run=false;return;}draw((performance.now()-t0)/1000);requestAnimationFrame(loop);}
@@ -376,40 +376,23 @@
     whileSeen(demo,function(v){ch.vis(v);},{threshold:.25});
   })();
 
-  /* 04 · Reserva con señal (ejemplo): elige día y hora, paga la señal, se confirma y llega el recordatorio */
+  /* 04 · Reservan y vuelven (ejemplo): elige día y hora en su web y reserva; le llegan la confirmación y el recordatorio y,
+     ya cicatrizada, el aviso del repaso: lo toca y vuelve a reservar. La segunda vuelta es el repaso y acaba en el mantenimiento */
   (function(){
     var bk=document.querySelector('.bk');if(!bk)return;
-    var tap=bk.querySelector('.bk-tap'),vis=false,tm=0,st=0;
-    var seq=[[1,'.d3'],[2,'.s1'],[3,null],[4,'.bk-go'],[5,null],[6,null],[0,null]],dur=[1300,1200,900,1500,2300,3400,1400];
+    var tap=bk.querySelector('.bk-tap'),ty=bk.querySelector('.bk-ty'),n3t=bk.querySelector('.bk-n3t'),n3d=bk.querySelector('.bk-n3d'),vis=false,tm=0,st=0,lap=0,
+        LAP=[['Primera sesión','Ya has cicatrizado','Te toca el repaso. Elige día aquí.'],['Repaso','Ha pasado un año','Es momento de tu mantenimiento.']];
+    function setLap(k){lap=k;ty.textContent=LAP[k][0];n3t.textContent=LAP[k][1];n3d.textContent=LAP[k][2];}
+    var seq=[[1,'.d3'],[2,'.t1'],[3,'.bk-go'],[4,null],[5,null],[6,null],[0,'.n3']],dur=[1100,1100,1300,2400,2600,1800,900];
     function at(sel){if(!sel){tap.classList.remove('on');return;}var e=bk.querySelector(sel),pr=bk.getBoundingClientRect(),r=e.getBoundingClientRect(),tt='translate('+(r.left-pr.left+r.width*.55).toFixed(1)+'px,'+(r.top-pr.top+r.height*.55).toFixed(1)+'px)';
       tap.style.setProperty('--tt',tt);tap.style.transform=tt;tap.classList.add('on');setTimeout(function(){tap.classList.remove('hit');void tap.offsetWidth;tap.classList.add('hit');},620);}
-    function step(){if(!vis)return;var s=seq[st];at(s[1]);tm=setTimeout(function(){bk.setAttribute('data-s',s[0]);tm=setTimeout(function(){st=(st+1)%seq.length;step();},dur[st]);},s[1]?820:0);}
-    if(reduce){bk.setAttribute('data-s','5');return;}
+    function step(){if(!vis)return;var s=seq[st];at(s[1]);
+      tm=setTimeout(function(){bk.setAttribute('data-s',s[0]);if(!s[0])setLap(1-lap);tm=setTimeout(function(){st=(st+1)%seq.length;step();},dur[st]);},s[1]?820:0);}
+    if(reduce){bk.setAttribute('data-s','3');return;}
     whileSeen(bk,function(v){vis=v;clearTimeout(tm);if(v)step();},{threshold:.5});
   })();
 
-  /* 05 · Vuelven: la línea viaja de un momento al siguiente con un poco de ruido y se calma al llegar;
-     sale el aviso y la clienta vuelve (se enciende su punto). En bucle mientras se ve */
-  (function(){
-    var cy=document.querySelector('.cy');if(!cy)return;
-    var lt=cy.querySelector('.lt'),tip=cy.querySelector('.cy-tip'),P=cy.querySelectorAll('.cy-p'),L=cy.querySelectorAll('.cy-t li'),B=cy.querySelectorAll('.cy-b'),
-        S=[50,150,250,350],YB=20,C=11800,raf=0,t0=0,last='';
-    function line(x1,t,A){var d='M0 '+YB;for(var x=4;x<x1;x+=4){var w=Math.exp(-Math.pow((x-x1)/30,2)),n=Math.sin(x*.21-t*19)*.55+Math.sin(x*.47+t*27)*.45;d+='L'+x+' '+(YB+A*w*n).toFixed(2);}return d+'L'+x1.toFixed(1)+' '+YB;}
-    function show(k,b,rs){var key=k+','+b+','+rs;if(key===last)return;last=key;cy.classList.toggle('rs',rs);
-      for(var i=0;i<4;i++){P[i].classList.toggle('on',i<=k);L[i].classList.toggle('on',i<=k);if(i)B[i-1].classList.toggle('on',i===b);}}
-    function draw(x,A,t){lt.setAttribute('d',line(x,t,A));tip.style.left=x/4+'%';}
-    if(reduce||!IO){draw(S[3],0,0);show(3,3,false);cy.classList.remove('wait');return;}
-    function f(now){var e=(now-t0)%C,x=S[0],A=0,k=0,b=0;
-      for(var i=1;i<4;i++){var s=800+(i-1)*3000,u=(e-s)/1100;
-        if(u>=1){x=S[i];b=i;if(e-s>1550)k=i;continue;}
-        if(u>0){var v=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;x=S[i-1]+(S[i]-S[i-1])*v;A=8*Math.sin(Math.PI*u);}
-        break;}
-      var rs=e>C-700;if(rs){k=0;b=0;}
-      draw(x,A,now/1000);show(k,b,rs);raf=requestAnimationFrame(f);}
-    whileSeen(cy,function(v){cancelAnimationFrame(raf);if(v){cy.classList.remove('wait');last='';t0=performance.now();raf=requestAnimationFrame(f);}},{threshold:.35});
-  })();
-
-  /* 06 · El panel (ejemplo): la curva de la semana se dibuja hasta hoy, llegan las fuentes y lo que te dice */
+  /* 05 · El panel (ejemplo): la curva de la semana se dibuja hasta hoy, llegan las fuentes y lo que te dice */
   (function(){
     var pn=document.querySelector('.pnl');if(!pn)return;
     var ln=pn.querySelector('.ln'),ar=pn.querySelector('.ar'),dot=pn.querySelector('.pnl-dot'),
@@ -466,7 +449,7 @@
     if(mq.addEventListener)mq.addEventListener('change',upd);else if(mq.addListener)mq.addListener(upd);
   })();
 
-  /* Valoración inicial: las seis partes aparecen una a una con su estado y, al final, por dónde empezar */
+  /* Valoración inicial: la ficha de ejemplo. Las cinco piezas aparecen una a una con su marca y, al final, por dónde empezar */
   (function(){
     var fv=document.querySelector('.fv');if(!fv||reduce||!IO)return;
     fv.classList.add('wait');onSee(fv,function(){fv.classList.remove('wait');},{rootMargin:'0px 0px -15% 0px',threshold:.3});
@@ -474,7 +457,7 @@
 
   /* El mensaje de la valoración, el mismo desde el formulario y desde el chat: dos caminos, mismo fin (WhatsApp o email) */
   var ST=['Acabo de terminar mi formación en micropigmentación','Tengo experiencia, pero la agenda me va a rachas','Tengo un estudio consolidado'],
-      FR=['si no publico, no me reservan','solo me eligen por el precio','contesto WhatsApp todo el día','reservan y no vienen','vienen una vez y no vuelven','no sé qué me funciona'],
+      FR=['si no publico, no me reservan','solo me eligen por el precio','contesto WhatsApp todo el día','me piden cita y no la cierran','no sé qué me funciona'],
       WAN='34685775581',MAIL='info@silenceclub.es';
   function mensaje(d){
     var fr=d.fr.map(function(i){return FR[i];}),m='Hola, '+(d.n?'soy '+d.n+(d.c?', de '+d.c:'')+'. ':(d.c?'escribo desde '+d.c+'. ':''));
@@ -485,39 +468,41 @@
   function waUrl(m){return 'https://wa.me/'+WAN+'?text='+encodeURIComponent(m);}
   function mailUrl(m,n){return 'mailto:'+MAIL+'?subject='+encodeURIComponent('Valoración inicial'+(n?' · '+n:''))+'&body='+encodeURIComponent(m);}
 
-  /* Formulario de la valoración: empieza por una pregunta y las siguientes aparecen al contestar; al final, el mensaje ya escrito */
+  /* Formulario de la valoración: empieza por una pregunta y las siguientes aparecen al contestar; al final, el mensaje ya escrito.
+     Cada respuesta dibuja un tramo de la ceja (p1-p3) y cambia el paso */
   var form=document.querySelector('.qf'),formSet=function(){};
   (function(){
     var f=form;if(!f)return;
-    var msgEl=f.querySelector('.qf-msg'),waB=document.getElementById('qf-wa'),emB=document.getElementById('qf-em'),S=f.querySelectorAll('.qf-s');
+    var msgEl=f.querySelector('.qf-msg'),waB=document.getElementById('qf-wa'),emB=document.getElementById('qf-em'),S=f.querySelectorAll('.qf-s'),kEl=f.querySelector('.qf-k');
     f.classList.add('js');
+    if(reduce||!IO)f.classList.add('in');else onSee(f,function(){f.classList.add('in');},{threshold:.3});
+    function prog(){var a=!!f.querySelector('input[name=st]:checked'),b=a&&!!f.querySelector('input[name=fr]:checked'),c=b&&!!f.nombre.value.trim();
+      f.classList.toggle('p1',a);f.classList.toggle('p2',b);f.classList.toggle('p3',c);kEl.textContent=b?3:a?2:1;}
     function show(i,go){var el=S[i];if(!el||el.classList.contains('on'))return;el.classList.add('on');
       if(!go)return;var r=el.getBoundingClientRect();if(r.bottom>innerHeight-24)window.scrollBy({top:Math.min(r.bottom-innerHeight+48,r.top-96),behavior:reduce?'auto':'smooth'});}
     function steps(){if(f.querySelector('input[name=st]:checked'))show(0,1);if(f.querySelector('input[name=fr]:checked'))show(1,1);if(f.nombre.value.trim())show(2);}
     function build(){
       var st=f.querySelector('input[name=st]:checked'),d={st:st?+st.value:-1,fr:[].map.call(f.querySelectorAll('input[name=fr]:checked'),function(i){return +i.value;}),n:f.nombre.value.trim(),c:f.ciudad.value.trim()},m=mensaje(d);
       msgEl.textContent=m;waB.href=waUrl(m);emB.href=mailUrl(m,d.n);}
-    f.addEventListener('input',function(){build();steps();});f.addEventListener('change',function(){build();steps();});f.addEventListener('submit',function(e){e.preventDefault();});
+    f.addEventListener('input',function(){build();steps();prog();});f.addEventListener('change',function(){build();steps();prog();});f.addEventListener('submit',function(e){e.preventDefault();});
     /* Lo que se contesta en el chat queda también en el formulario */
     formSet=function(d){[].forEach.call(f.querySelectorAll('input[name=st]'),function(i){i.checked=+i.value===d.st;});
-      [].forEach.call(f.querySelectorAll('input[name=fr]'),function(i){i.checked=d.fr.indexOf(+i.value)>=0;});f.nombre.value=d.n;f.ciudad.value=d.c;build();[0,1,2].forEach(function(i){show(i);});};
+      [].forEach.call(f.querySelectorAll('input[name=fr]'),function(i){i.checked=d.fr.indexOf(+i.value)>=0;});f.nombre.value=d.n;f.ciudad.value=d.c;build();[0,1,2].forEach(function(i){show(i);});prog();};
     build();
   })();
 
   /* El chat de Silence: el de Bela, con la voz de Jorge. Resuelve las dudas, cuenta qué hacemos con cada freno (con los textos de cada sección)
-     y termina en el mismo mensaje que el formulario. Escritorio: botón flotante; móvil: hoja desde abajo, se abre desde el dock.
-     Al llegar a las dudas, el botón del chat llama la atención */
+     y termina en el mismo mensaje que el formulario. Escritorio: botón flotante; móvil: hoja desde abajo, se abre desde el dock */
   (function(){
     var FAQ=/*FAQ*/[],
         STL=['Recién formada','Con experiencia y agenda irregular','Estudio consolidado'],
-        FRL=['Si no publico, no me reservan','Solo me eligen por el precio','Contesto WhatsApp todo el día','Reservan y no vienen','Vienen una vez y no vuelven','No sé qué me funciona'],
+        FRL=['Si no publico, no me reservan','Solo me eligen por el precio','Contesto WhatsApp todo el día','Piden cita y no la cierran','No sé qué me funciona'],
         PAIN=[].slice.call(document.querySelectorAll('section.pain')).map(function(s){var d=s.querySelector('.do'),g=s.querySelector('.gv');return [s.id,d?d.textContent:'',g?g.textContent:''];}),
         ICH='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6c0 3.9-3.6 7-8 7-1.2 0-2.4-.2-3.4-.7L4.2 19.1l1.3-3.5c-.9-1.1-1.5-2.5-1.5-4 0-3.9 3.6-7 8-7s8 3.1 8 7z"/></svg>',
         ISEND='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>',
         DOTS='<svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.1" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M5 .9a4.1 4.1 0 0 1 0 8.2z" fill="currentColor"/></svg>';
     var fab=document.createElement('button');fab.type='button';fab.className='sct-fab';fab.setAttribute('aria-controls','sct');fab.setAttribute('aria-expanded','false');fab.setAttribute('aria-label','Abrir el chat');
     fab.innerHTML=ICH+IX.replace('<svg','<svg class="x"');
-    var tip=document.createElement('p');tip.className='sct-tip';tip.setAttribute('aria-hidden','true');tip.textContent='¿Dudas? Pregúntame aquí.';
     var back=document.createElement('div');back.className='sct-back';back.hidden=true;
     var box=document.createElement('div');box.className='sct';box.id='sct';box.hidden=true;box.tabIndex=-1;box.setAttribute('role','dialog');box.setAttribute('aria-label','Chat con Jorge, de Silence Club');
     box.innerHTML='<div class="sct-head"><span class="sct-av"><img src="/img/beauty/jorge-chat.webp" width="128" height="128" alt="" decoding="async">'+DOTS+'</span>'+
@@ -530,7 +515,6 @@
     function waBtn(t,m){return a(t,waUrl(m),'btn solid',IWA);}
     function node(msgs,acts,list){C.say(msgs,acts,function(){C.chips(list);});}
     var inicio=['Volver al inicio',function(){menu(true);},'reset'],quiero=['Quiero mi valoración gratis',val];
-    function hola(){C.bubble('bot','<p>¡Hola! Soy Jorge, de Silence Club.</p>');}
     function menu(back){node([back?'<p>¿En qué más te ayudo?</p>':'<p>¿En qué te ayudo?</p>'],null,[quiero,['¿Qué puedes hacer por mi estudio?',function(){frenos();}],['Tengo dudas',function(){dudas();}],['Ver el caso Bela',bela],['Hablar contigo',function(){hablar();}]]);}
     function frenos(again){node([again?'<p>¿Qué más te frena?</p>':'<p>Dime qué te frena más y te cuento qué hacemos.</p>'],null,FRL.map(function(l,i){return [l,function(){freno(i);}];}).concat([inicio]));}
     function freno(i){var p=PAIN[i]||['','',''];if(picked.indexOf(i)<0)picked.push(i);
@@ -565,35 +549,26 @@
       C.say(['<p>Listo. Este es tu mensaje:</p>'],null,function(){log.appendChild(pv);log.appendChild(C.acts([w,e]));C.scroll();C.chips([['Cambiar algo',val],inicio]);});}
     function start(){started=true;C.say(['<p>¡Hola! Soy Jorge, de Silence Club.</p>'],null,function(){menu();});}
     /* Abrir y cerrar */
-    function open(el,quiet){if(!box.hidden)return;opener=el||fab;box.hidden=false;back.hidden=false;root.classList.add('sct-on');
-      fab.setAttribute('aria-expanded','true');fab.setAttribute('aria-label','Cerrar el chat');tip.classList.remove('on');
-      if(!started&&!quiet)start();box.focus({preventScroll:true});C.scroll();}
+    function open(el){if(!box.hidden)return;opener=el||fab;box.hidden=false;back.hidden=false;root.classList.add('sct-on');
+      fab.setAttribute('aria-expanded','true');fab.setAttribute('aria-label','Cerrar el chat');
+      if(!started)start();box.focus({preventScroll:true});C.scroll();}
     function close(keep){if(box.hidden)return;box.hidden=true;back.hidden=true;root.classList.remove('sct-on');
       fab.setAttribute('aria-expanded','false');fab.setAttribute('aria-label','Abrir el chat');
       if(!keep&&opener&&opener.getClientRects().length)opener.focus({preventScroll:true});}
     fab.addEventListener('click',function(){box.hidden?open(fab):close();});
-    document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-chat-open],[data-chat-q]');if(!b)return;e.preventDefault();
-      if(!b.hasAttribute('data-chat-q')){open(b);return;}
-      var i=+b.getAttribute('data-chat-q');open(b,true);if(!started){started=true;hola();}C.pick([FAQ[i][0],function(){faq(i);}]);});
+    document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-chat-open]');if(!b)return;e.preventDefault();open(b);});
     box.querySelector('.sct-x').addEventListener('click',function(){close();});
     back.addEventListener('click',function(){close();});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!box.hidden)close();});
     box.addEventListener('click',function(e){var l=e.target.closest('a');if(l&&(l.getAttribute('href')||'').charAt(0)==='#')close(true);});
     setTimeout(function(){fab.classList.add('in');},reduce?0:900);
-    /* Al llegar a las dudas: el botón del chat (el flotante o el del dock) se mueve y suena; en escritorio, además, un globo */
-    var ask0=document.querySelector('.ask-l'),dk=document.querySelector('.dk-chat'),calls=0,ctm=0;
-    function call(){if(!box.hidden||calls>1)return;calls++;[fab,dk].forEach(function(el){if(!el)return;el.classList.remove('call');void el.offsetWidth;el.classList.add('call');});
-      if(!window.matchMedia('(max-width:900px)').matches)tip.classList.add('on');
-      clearTimeout(ctm);ctm=setTimeout(function(){[fab,dk].forEach(function(el){if(el)el.classList.remove('call');});tip.classList.remove('on');},4800);}
-    if(ask0&&IO&&!reduce){document.body.appendChild(tip);var was=false;whileSeen(ask0,function(v){if(v&&!was)call();was=v;},{threshold:.6});}
   })();
 
-  /* Móvil: el dock (chat y valoración) aparece tras el hero y se aparta cuando ya estás en la ficha de la valoración o en su formulario */
+  /* Móvil: el dock (chat y valoración) aparece tras el hero y se aparta al llegar a la valoración (su formulario ya está a la vista) */
   (function(){
-    var dk=document.querySelector('.dock'),acts=document.querySelector('.hero .actions'),fc=document.querySelector('.fv'),ct=document.getElementById('contacto'),t=false;
+    var dk=document.querySelector('.dock'),acts=document.querySelector('.hero .actions'),vl=document.getElementById('valoracion'),t=false;
     if(!dk)return;
-    function upd(){t=false;var a=acts.getBoundingClientRect().bottom<0,h=innerHeight,r1=fc.getBoundingClientRect(),r2=ct.getBoundingClientRect(),
-      near=(r1.top<h*.8&&r1.bottom>h*.25)||(r2.top<h*.75);dk.classList.toggle('on',a&&!near);}
+    function upd(){t=false;var a=acts.getBoundingClientRect().bottom<0,near=vl.getBoundingClientRect().top<innerHeight*.7;dk.classList.toggle('on',a&&!near);}
     window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(upd);}},{passive:true});window.addEventListener('resize',upd);upd();
   })();
 })();
