@@ -2,7 +2,8 @@
 """Monta public/beauty/index.html a partir de beauty.css, body.html y beauty.js (uso: python3 tools/beauty/build.py).
 - Solo versión de día (sin modo oscuro ni selector).
 - Las dudas (FAQ) viven en el chat de Silence.
-- El progreso del formulario de la valoración es una ceja pelo a pelo (Hairstroke) que se completa al contestar (BROW).
+- La ceja pelo a pelo (Hairstroke) sale de brow(): la del H1, que se dibuja tras «micropigmentación» (HBROW), y la del progreso
+  del formulario de la valoración, que se completa al contestar (BROW).
 - Cormorant Garamond y Hanken Grotesk solo las usan las demos del chat de Bela (sus tipografías reales)."""
 import json, re, html, os
 B = os.path.dirname(os.path.abspath(__file__))
@@ -16,7 +17,7 @@ scdefs = next(l for l in home if l.startswith('<svg class="sc-defs"'))
 
 TITLE = 'Negocio digital para estudios de micropigmentación · Silence Club'
 DESC = ('Marketing digital para estudios de cejas y micropigmentación: web, marca, clientas desde Google e IA, '
-        'chat de dudas y reserva desde tu web. Caso real: Bela.')
+        'chat de dudas y tu propio sistema de reservas. Caso real: Bela.')
 URL = 'https://silenceclub.es/beauty/'
 OG = 'https://silenceclub.es/img/og-beauty-negocio.jpg'
 OG_ALT = 'Silence Club Beauty. Construimos tu negocio digital de micropigmentación.'
@@ -28,9 +29,9 @@ FAQ = [
  ('Ya tengo Instagram, ¿no basta?',
   ['Instagram está bien para enseñar tu trabajo, pero es un solo canal y el más saturado: si dejas de publicar, desapareces.',
    'Una web, Google y las IA te traen clientas que ya buscan reservar, aunque ese día no publiques.']),
- ('Uso Booksy, ¿tengo que dejarlo?',
-  ['No. Lo conecto a tu web para que reserven sin salir de ella, como en Bela.',
-   'Y cuando le toca el repaso, le llega el aviso y reserva ahí mismo, en tu web.']),
+ ('Uso Booksy, Treatwell o Fresha, ¿tengo que dejarlo?',
+  ['No. Si te funciona, lo meto dentro de tu web para que reserven sin salir de ella, como en Bela.',
+   'Si prefieres dejar de pagarlo, te monto tu propio sistema de reservas: sin comisiones, todo en un sitio y con tus clientas a tu nombre.']),
  ('¿El chat es un robot con IA?',
   ['No, como este: responde lo que le he enseñado, con tus palabras, sin inventarse nada.',
    'Vemos qué preguntan tus clientas y lo vamos ampliando. Cuando hace falta una persona, abre tu WhatsApp con el mensaje ya escrito.']),
@@ -46,8 +47,9 @@ I = {
  'DOT': '<svg class="dot" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.4" fill="none" stroke="currentColor" stroke-width="1"/><path d="M5 .6a4.4 4.4 0 0 1 0 8.8z" fill="currentColor"/></svg>',
  'SP': '<path d="M0-10C.9-2.6 2.6-.9 10 0 2.6.9.9 2.6 0 10-.9 2.6-2.6.9-10 0-2.6-.9-.9-2.6 0-10Z"/>',
  'STAR': '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .8l1.2 3.9L11.2 6 7.2 7.3 6 11.2 4.8 7.3.8 6l4-1.3z"/></svg>',
- # Lo que ganas: una línea que suena, se calma y acaba en el medio punto de la marca (JS la hace sonar al verla)
- 'CALM': '<svg class="calm" viewBox="0 0 132 20" aria-hidden="true"><path d="M0 10H116"/><g transform="translate(125 10)"><circle r="5"/><path d="M0-5a5 5 0 0 1 0 10z"/></g></svg>',
+ # Hoy / Con Silence: hoy, una línea con ruido; con Silence, en calma y con el medio punto de la marca (JS la hace sonar y callarse al verla)
+ 'NZ': '<svg viewBox="0 0 44 20" aria-hidden="true"><path d="M1 10L4 5 7 15 10 3 13 17 16 6 19 14 22 2 25 16 28 5 31 15 34 4 37 13 40 7 43 10"/></svg>',
+ 'CI': '<svg viewBox="0 0 44 20" aria-hidden="true"><path class="w" d="M1 10H31"/><circle cx="37.5" cy="10" r="4.6"/><path class="h" d="M37.5 5.4a4.6 4.6 0 0 1 0 9.2z"/></svg>',
 }
 # Iconos a línea (24 px), con currentColor
 def ico(d, cls='ico'):
@@ -62,14 +64,15 @@ I.update({
  'I_CAL': ico('<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9.2 14.9l2 2 3.8-3.9"/>'),
  'I_BACK': ico('<path d="M5.2 11.2a6.9 6.9 0 0 1 12.2-3.9l1.4 1.6"/><path d="M18.8 4.6v4.3h-4.3"/><path d="M18.8 12.8a6.9 6.9 0 0 1-12.2 3.9l-1.4-1.6"/><path d="M5.2 19.4v-4.3h4.3"/>'),
  'I_DATA': ico('<path d="M4 19.5h16"/><path d="M5.5 15.5l4-4.6 3.4 2.8 5.2-6"/><circle cx="18.1" cy="7.7" r="1.3"/>'),
- 'I_BELL': ico('<path d="M6.5 16.5v-5.2a5.5 5.5 0 0 1 11 0v5.2l1.5 1.7H5z"/><path d="M10.2 20.6a1.9 1.9 0 0 0 3.6 0"/>'),
+ 'I_PIN': ico('<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>'),
+ 'I_LINK': ico('<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/>'),
  'I_LOCK': ico('<rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>'),
 })
 
-# La ceja pelo a pelo del formulario: dos bordes (Bézier) y los trazos entre ellos, como en el Hairstroke.
+# La ceja pelo a pelo: dos bordes (Bézier) y los trazos entre ellos, como en el Hairstroke.
 # Cabeza: trazos casi verticales; cuerpo: en espiga (los de abajo suben, los de arriba bajan); cola: siguen la curva.
-# Tres grupos (g1-g3), uno por pregunta contestada; pathLength=1 para dibujarlos con stroke-dashoffset
-def brow():
+# Es la del progreso del formulario. n = trazos de cabeza, pares del cuerpo y trazos de cola; pathLength=1 para dibujarlos con stroke-dashoffset
+def brow(n=(11, 30, 7), seed=7):
     import math, random
     def bz(p, t):
         a, b, c, d = p; u = 1 - t
@@ -78,27 +81,78 @@ def brow():
     L = [(13, 56), (78, 41), (152, 25), (214, 31)]
     def pt(t, f):
         u = bz(U, t); l = bz(L, t); return (l[0] + (u[0]-l[0])*f, l[1] + (u[1]-l[1])*f)
-    rnd = random.Random(7); S = []
+    rnd = random.Random(seed); S = []; nh, nb, nt = n
     def add(t, a, b, bend):
-        dx, dy = b[0]-a[0], b[1]-a[1]; n = math.hypot(dx, dy) or 1
-        c = ((a[0]+b[0])/2 - dy/n*bend, (a[1]+b[1])/2 + dx/n*bend)
+        dx, dy = b[0]-a[0], b[1]-a[1]; m = math.hypot(dx, dy) or 1
+        c = ((a[0]+b[0])/2 - dy/m*bend, (a[1]+b[1])/2 + dx/m*bend)
         S.append((t, 'M%.1f %.1fQ%.1f %.1f %.1f %.1f' % (a + c + b)))
-    for i in range(11):
-        t = .008 + i*.0145; f0 = .03 + rnd.random()*.1; f1 = .7 + rnd.random()*.25
+    for i in range(nh):
+        t = .008 + i*(.16/nh); f0 = .03 + rnd.random()*.1; f1 = .7 + rnd.random()*.25
         add(t, pt(t, f0), pt(t + .022 + rnd.random()*.015, f1), 1.6 + rnd.random())
-    for i in range(30):
-        t = .165 + i*(.69/30) + rnd.random()*.006
+    for i in range(nb):
+        t = .165 + i*(.69/nb) + rnd.random()*.006
         add(t, pt(t, .03 + rnd.random()*.08), pt(t + .05 + rnd.random()*.02, .5 + rnd.random()*.2), 1.6 + rnd.random()*.8)
         add(t + .005, pt(t + .01, .97 - rnd.random()*.06), pt(t + .06 + rnd.random()*.02, .4 + rnd.random()*.16), -1.3 - rnd.random()*.6)
-    for i in range(7):
-        t = .85 + i*.018; add(t, pt(t, .25 + rnd.random()*.5), pt(t + .06, .5), .8)
-    S.sort(); g = [[], [], []]
+    for i in range(nt):
+        t = .85 + i*(.126/nt); add(t, pt(t, .25 + rnd.random()*.5), pt(t + .06, .5), .8)
+    S.sort()
+    # El contorno (el diseño que se marca antes de pigmentar)
+    def seg(p): return 'C%.1f %.1f %.1f %.1f %.1f %.1f' % (p[1] + p[2] + p[3])
+    rl = L[::-1]
+    shape = 'M%.1f %.1f' % U[0] + seg(U) + seg(rl) + 'Z'
+    return S, shape
+
+# La del progreso del formulario: tres grupos (g1-g3), uno por pregunta contestada, con guías y su sombra
+def brow_form():
+    S, _ = brow()
+    g = [[], [], []]
     for t, d in S: g[min(2, int(t*3))].append(d)
     hs = ''.join('<path class="g%d" pathLength="1" style="--d:%d" d="%s"/>' % (k + 1, j, d) for k, grp in enumerate(g) for j, d in enumerate(grp))
     gh = ''.join('<path d="%s"/>' % d for t, d in S)
     return ('<svg class="brow" viewBox="0 0 226 66" aria-hidden="true"><path class="gd" d="M15 0V66M132 -6V66M213 14V48M2 62L224 -2"/>'
             '<g class="gh">' + gh + '</g><g class="hs">' + hs + '</g></svg>')
-I['BROW'] = brow()
+
+# La del H1: una ceja de microblading con su sombreado (degradado de cabeza a cola, como el ombré) y los pelos encima:
+# en la cabeza, casi verticales; en el cuerpo, dos filas desfasadas que suben y bajan hacia la cola; en la cola, siguen la punta.
+# Se dibuja por orden: primero se marca el contorno (el diseño, como antes de pigmentar), se sombrea y se pigmenta pelo a pelo.
+# Un destello en la cola salta con la purpurina de la palabra
+def brow_hero():
+    import math, random
+    def bz(p, t):
+        a, b, c, d = p; u = 1 - t
+        return tuple(u**3*a[k] + 3*u*u*t*b[k] + 3*u*t*t*c[k] + t**3*d[k] for k in (0, 1))
+    U = [(14, 31), (70, -1), (160, -12), (226, 36)]
+    L = [(8, 60), (82, 46), (172, 25), (226, 36)]
+    def pt(t, f):
+        u = bz(U, t); l = bz(L, t); return (l[0] + (u[0]-l[0])*f, l[1] + (u[1]-l[1])*f)
+    rnd = random.Random(3); S = []
+    def add(t, a, b, bend):
+        dx, dy = b[0]-a[0], b[1]-a[1]; m = math.hypot(dx, dy) or 1
+        c = ((a[0]+b[0])/2 - dy/m*bend, (a[1]+b[1])/2 + dx/m*bend)
+        S.append((t, 'M%.1f %.1fQ%.1f %.1f %.1f %.1f' % (a + c + b)))
+    for i in range(10):
+        t = .015 + i*.015
+        add(t, pt(t, .05 + rnd.random()*.1), pt(t + .025 + rnd.random()*.015, .75 + rnd.random()*.2), 1.6 + rnd.random())
+    for i in range(30):
+        t = .15 + i*(.7/30) + rnd.random()*.008
+        add(t, pt(t, .03 + rnd.random()*.08), pt(t + .1 + rnd.random()*.03, .42 + rnd.random()*.2), 1.2 + rnd.random()*.8)
+    for i in range(30):
+        t = .17 + (i+.5)*(.68/30) + rnd.random()*.008
+        add(t, pt(t, .96 - rnd.random()*.05), pt(t + .1 + rnd.random()*.03, .5 + rnd.random()*.2), -1 - rnd.random()*.8)
+    for i in range(7):
+        t = .84 + i*(.1/7); add(t, pt(t, .2 + rnd.random()*.6), pt(min(.995, t + .09), .5), .6)
+    S.sort()
+    def c(p): return 'C%.1f %.1f %.1f %.1f %.1f %.1f' % p
+    shape = 'M%.1f %.1f' % U[0] + c(U[1] + U[2] + U[3]) + c(L[2] + L[1] + L[0]) + 'C3 52 4 39 14 31Z'
+    hs = ''.join('<path pathLength="1" style="--d:%d" d="%s"/>' % (j, d) for j, (t, d) in enumerate(S))
+    return ('<svg class="hb" viewBox="-4 -16 236 80" aria-hidden="true"><defs>'
+            '<linearGradient id="hb-f" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="226" y2="0"><stop offset="0" stop-color="#D27D86" stop-opacity=".1"/>'
+            '<stop offset=".3" stop-color="#C05C74" stop-opacity=".3"/><stop offset=".7" stop-color="#9B2D4E" stop-opacity=".46"/><stop offset="1" stop-color="#9B2D4E" stop-opacity=".3"/></linearGradient>'
+            '<linearGradient id="hb-g" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="226" y2="0"><stop offset="0" stop-color="#D27D86"/><stop offset=".5" stop-color="#B04A66"/><stop offset="1" stop-color="#8E2546"/></linearGradient></defs>'
+            '<path class="hb-o" pathLength="1" d="' + shape + '"/><path class="hb-f" d="' + shape + '"/><g class="hb-s">' + hs + '</g>'
+            '<g transform="translate(214 30) scale(.62)"><path class="hb-sp" d="M0-10C.9-2.6 2.6-.9 10 0 2.6.9.9 2.6 0 10-.9 2.6-2.6.9-10 0-2.6-.9-.9-2.6 0-10Z"/></g></svg>')
+I['BROW'] = brow_form()
+I['HBROW'] = brow_hero()
 
 css = open(os.path.join(B, 'beauty.css')).read()
 
@@ -117,7 +171,7 @@ ld = {"@context": "https://schema.org", "@graph": [
   {"@type": "ProfessionalService", "@id": "https://silenceclub.es/#silenceclub", "name": "Silence Club", "url": "https://silenceclub.es/",
    "email": "info@silenceclub.es", "telephone": "+34685775581", "logo": "https://silenceclub.es/icon-512.png", "slogan": "Primero, silencio."},
   {"@type": "Service", "@id": URL + "#servicio", "name": "Negocio digital para estudios de micropigmentación",
-   "serviceType": "Marketing digital, web, marca, captación, chat de dudas, reserva desde la web y medición para estudios de cejas y micropigmentación",
+   "serviceType": "Marketing digital, web, marca, captación, chat de dudas, sistema de reservas propio y medición para estudios de cejas y micropigmentación",
    "description": DESC, "url": URL, "provider": {"@id": "https://silenceclub.es/#silenceclub"},
    "areaServed": {"@type": "Country", "name": "España"},
    "audience": {"@type": "BusinessAudience", "name": "Micropigmentadoras, artistas PMU y estudios de belleza"},

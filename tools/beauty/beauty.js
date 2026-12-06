@@ -165,14 +165,14 @@
     if(!reduce)whileSeen(box,function(v){vis=v;if(v&&!run){run=true;requestAnimationFrame(loop);}});
   })();
 
-  /* Lo que ganas: la línea suena al verla y se calla hasta el medio punto */
-  [].forEach.call(document.querySelectorAll('.calm'),function(sv){
-    if(reduce||!IO)return;var cp=sv.querySelector('path');
-    onSee(sv,function(){var t0=performance.now();
-      (function f(){var t=(performance.now()-t0)/1000,k=Math.max(0,1-t/1.7),A=6.5*k*k,d='';
-        for(var x=0;x<=116;x+=2){var e=Math.pow(1-x/116,1.3)*Math.min(1,x/8);d+=(x?'L':'M')+x+' '+(10+A*e*(Math.sin(x*.34-t*16)*.6+Math.sin(x*.77+t*23)*.4)).toFixed(2);}
-        cp.setAttribute('d',k>0?d:'M0 10H116');if(k>0)requestAnimationFrame(f);})();
-    },{threshold:.9});
+  /* Con Silence: la línea suena al verla y se calla hasta el medio punto */
+  [].forEach.call(document.querySelectorAll('.vs-b .w'),function(cp){
+    if(reduce||!IO)return;
+    onSee(cp.parentNode,function(){var t0=performance.now();
+      (function f(){var t=(performance.now()-t0)/1000,k=Math.max(0,1-t/1.6),A=5.5*k*k,d='';
+        for(var x=1;x<=31;x+=1){var e=Math.pow(1-(x-1)/30,1.2)*Math.min(1,(x-1)/4);d+=(x>1?'L':'M')+x+' '+(10+A*e*(Math.sin(x*.9-t*16)*.6+Math.sin(x*1.9+t*23)*.4)).toFixed(2);}
+        cp.setAttribute('d',k>0?d:'M1 10H31');if(k>0)requestAnimationFrame(f);})();
+    },{threshold:1});
   });
 
   /* Primero, silencio: la línea suena a la izquierda (el ruido) y se va calmando hasta el medio punto (el silencio) */
@@ -201,32 +201,60 @@
     whileSeen(c,function(v){vis=v;if(v){if(k0===null)k0=performance.now();if(!run){run=true;requestAnimationFrame(loop);}}});
   })();
 
-  /* 01 · Canales: cada uno, una línea de sonido; cuanto más ruido (competencia), más se agita.
-     Donde la clienta busca para reservar, la línea está en calma y por ella pasa la señal */
+  /* 01 · Cómo te encuentran: hoy / con Silence. Hoy, solo Instagram llega a tu agenda, con ruido, y las clientas se pierden por el camino;
+     con Silence, los cuatro canales se juntan en una sola estrategia (el medio punto) y por ellos llegan clientas a tu agenda.
+     El conmutador alterna solo mientras se ve; si lo tocas, se queda donde lo dejes */
   (function(){
-    var rows=[].slice.call(document.querySelectorAll('.ch'));if(!rows.length)return;
-    var R=rows.map(function(r){return {r:r,c:r.querySelector('.ch-w'),n:+r.getAttribute('data-n'),p:r.hasAttribute('data-p'),sig:r.classList.contains('sig'),q:r.querySelector('.ch-q')};}),t0=performance.now(),vis=false,run=false;
-    function size(){R.forEach(function(o){o.S=canv(o.c);});draw((performance.now()-t0)/1000);}
-    function draw(t){var ink=cv('--tinta'),gr=cv('--grafito'),acc=cv('--ac');
-      R.forEach(function(o,i){var g=o.S.g,W=o.S.W,H=o.S.H,mid=H/2;g.clearRect(0,0,W,H);g.beginPath();
-        var pc=(t*.32+i*.21)%1.6,cx=-40+(W+80)*pc;
-        for(var x=0;x<=W;x+=2){var e=Math.min(1,x/24,(W-x)/24),A=o.n*H*.44,
-          n=Math.sin(x*.21-t*(9+i))*.45+Math.sin(x*.53+t*(13+i))*.3+Math.sin(x*1.1-t*19)*.25,
-          y=mid+(reduce?0:A*e*n);
-          if(o.p&&!reduce){var dd=x-cx;y-=H*.3*Math.exp(-dd*dd/(2*14*14))*Math.sin(x*.35-t*8);}
-          x?g.lineTo(x,y):g.moveTo(x,y);}
-        g.strokeStyle=o.sig?hx(acc,.9):hx(o.n>.5?gr:ink,o.n>.5?.75:.6);g.lineWidth=1.25;g.stroke();});}
-    function loop(){if(!vis){run=false;return;}draw((performance.now()-t0)/1000);requestAnimationFrame(loop);}
-    size();window.addEventListener('resize',size);
-    if(!reduce)whileSeen(document.querySelector('.mix'),function(v){vis=v;if(v&&!run){run=true;requestAnimationFrame(loop);}});
-    /* Lo que escribe cada clienta, tecleado */
-    function typeAll(){R.forEach(function(o,i){var s=o.q.getAttribute('data-q');if(reduce){o.q.textContent=s;return;}
-      var k=0,cur=document.createElement('i');
-      setTimeout(function step(){o.t.textContent=s.slice(0,++k);o.t.appendChild(cur);if(k<s.length)setTimeout(step,26+Math.random()*34);else if(i<R.length-1)setTimeout(function(){cur.remove();},500);},i*420);});}
-    /* El texto completo, invisible, reserva el sitio: al teclear no salta nada */
-    R.forEach(function(o){var s=o.q.getAttribute('data-q');if(reduce){o.q.textContent=s;return;}
-      o.q.innerHTML='<span class="qh"></span><span class="qt"></span>';o.q.firstChild.textContent=s;o.t=o.q.lastChild;});
-    onSee(document.querySelector('.mix'),typeAll,{threshold:.3});
+    var cvv=document.querySelector('.cv');if(!cvv)return;
+    var st=cvv.querySelector('.cv-st'),c=st.querySelector('canvas'),L=[].slice.call(st.querySelectorAll('.cv-ch li')),nd=st.querySelector('.cv-n'),
+        B=[].slice.call(cvv.querySelectorAll('.tg button')),S=null,A=[],N=null,M=null,m=1,mt=1,P=[],next=0,vis=false,run=false,auto=!reduce,am=0,last=0,hitT=0;
+    function setM(v){m=v;P=[];cvv.setAttribute('data-m',v);B.forEach(function(b){b.setAttribute('aria-pressed',+b.getAttribute('data-m')===v?'true':'false');});if(reduce||!run){mt=v;draw(performance.now());}}
+    function geo(){S=canv(c);var R=st.getBoundingClientRect(),n=nd.getBoundingClientRect();
+      A=L.map(function(l){var r=l.getBoundingClientRect();return {x:r.right-R.left+4,y:r.top+r.height/2-R.top};});
+      N={x:n.left-R.left-4,y:n.top+n.height/2-R.top};M={x:A[0].x+(N.x-A[0].x)*.6,y:N.y};
+      draw(performance.now());}
+    /* Un punto del camino i (0-1): primero su rama hasta el medio punto, luego el tramo común hasta la agenda */
+    function pt(i,s){var a=A[i],q,u,x,y;if(s<.72){q=s/.72;u=1-q;
+        var c1={x:a.x+(M.x-a.x)*.55,y:a.y},c2={x:M.x-(M.x-a.x)*.45,y:M.y};
+        x=u*u*u*a.x+3*u*u*q*c1.x+3*u*q*q*c2.x+q*q*q*M.x;y=u*u*u*a.y+3*u*u*q*c1.y+3*u*q*q*c2.y+q*q*q*M.y;}
+      else{q=(s-.72)/.28;x=M.x+(N.x-M.x)*q;y=M.y+(N.y-M.y)*q;}
+      return {x:x,y:y};}
+    /* El ruido de Instagram (hoy): perpendicular al camino, más fuerte en el medio */
+    function nz(s,t){return Math.sin(Math.PI*s)*(Math.sin(s*31-t*9)*.55+Math.sin(s*67+t*14)*.45);}
+    function path(g,i,t,amp,s0,s1){g.beginPath();for(var k=0;k<=48;k++){var s=s0+(s1-s0)*k/48,p=pt(i,s);g.lineTo(p.x,p.y+amp*nz(s,t));}}
+    function draw(now){if(!S)return;
+      var g=S.g,t=now/1000,ink=cv('--grafito'),acc=cv('--ac'),lin=cv('--linea'),k=mt,tau=Math.PI*2;
+      g.clearRect(0,0,S.W,S.H);
+      /* Hoy: Instagram, con ruido, hasta tu agenda; los demás, a trazos y sin llegar */
+      if(k<1){g.globalAlpha=1-k;
+        for(var i=1;i<A.length;i++){g.setLineDash([2,5]);path(g,i,t,0,0,.66);g.strokeStyle=lin;g.lineWidth=1.2;g.stroke();g.setLineDash([]);}
+        path(g,0,t,reduce?0:5.5,0,1);g.strokeStyle=hx(ink,.75);g.lineWidth=1.3;g.stroke();}
+      /* Con Silence: todos en calma, en el color del acento, hasta el medio punto y de ahí a tu agenda */
+      if(k>0){g.globalAlpha=k;
+        for(var j=0;j<A.length;j++){path(g,j,t,0,0,.72);g.strokeStyle=hx(acc,.55);g.lineWidth=1.3;g.stroke();}
+        g.beginPath();g.moveTo(M.x,M.y);g.lineTo(N.x,N.y);g.strokeStyle=acc;g.lineWidth=1.8;g.stroke();
+        g.beginPath();g.arc(M.x,M.y,9,0,tau);g.fillStyle=cv('--papel');g.fill();
+        g.beginPath();g.arc(M.x,M.y,6,0,tau);g.strokeStyle=acc;g.lineWidth=1.3;g.stroke();
+        g.beginPath();g.arc(M.x,M.y,6,-Math.PI/2,Math.PI/2);g.closePath();g.fillStyle=acc;g.fill();}
+      g.globalAlpha=1;
+      /* Las clientas que llegan (o se pierden por el camino) */
+      P.forEach(function(p){var q=pt(p.i,p.s),x=q.x,y=q.y+(p.n?5.5*nz(p.s,t):0),al=p.lost?Math.max(0,1-(p.s-p.lost)/.12):1;
+        if(al<=0)return;var rg=g.createRadialGradient(x,y,0,x,y,9);rg.addColorStop(0,hx(p.n?ink:acc,.35*al));rg.addColorStop(1,hx(p.n?ink:acc,0));
+        g.fillStyle=rg;g.beginPath();g.arc(x,y,9,0,tau);g.fill();g.fillStyle=hx(p.n?ink:acc,al);g.beginPath();g.arc(x,y,3,0,tau);g.fill();});}
+    function hit(){nd.classList.add('hit');clearTimeout(hitT);hitT=setTimeout(function(){nd.classList.remove('hit');},260);}
+    function loop(now){if(!vis){run=false;return;}var dt=Math.min(.05,(now-last)/1000);last=now;
+      mt+=(m-mt)*Math.min(1,dt*5);if(Math.abs(m-mt)<.002)mt=m;
+      if(auto&&now>am){setM(1-m);am=now+(m?6200:3800);}
+      if(now>next){if(m){P.push({i:Math.floor(Math.random()*A.length),s:0,v:.42+Math.random()*.12});next=now+380+Math.random()*320;}
+        else{P.push({i:0,s:0,v:.3,n:1,lost:Math.random()<.6?.3+Math.random()*.3:0});next=now+1100+Math.random()*700;}}
+      P=P.filter(function(p){p.s+=p.v*dt;if(p.lost&&p.s>p.lost+.12)return false;if(p.s>=1){hit();return false;}return true;});
+      draw(now);requestAnimationFrame(loop);}
+    B.forEach(function(b){b.addEventListener('click',function(){auto=false;setM(+b.getAttribute('data-m'));});});
+    geo();window.addEventListener('resize',geo);if(window.ResizeObserver)new ResizeObserver(geo).observe(st);
+    if(reduce)return;
+    /* Empieza por "Hoy": así se ve el cambio */
+    setM(0);
+    whileSeen(st,function(v){vis=v;if(v&&!run){run=true;last=performance.now();if(auto&&!am)am=last+3800;requestAnimationFrame(loop);}},{threshold:.35});
   })();
 
   /* 02 · Cómo te eligen: los estudios de siempre, en los bordes, se apagan y, en medio, la marca de Bela: portada, mensaje y método se turnan */
@@ -296,7 +324,7 @@
   /* Su horario (hora de Madrid): L-V 9-20 h, S 10-14 h */
   function belaAbierto(){try{var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});
     var m=(+p.hour)*60+(+p.minute),d=p.weekday;if(d==='Sat')return m>=600&&m<840;if(d==='Sun')return false;return m>=540&&m<1200;}catch(e){return null;}}
-  /* o: script (listas de botones que pulsa el dedo, una por vuelta), slow, onStart, onBook, onWa */
+  /* o: script (listas de botones que pulsa el dedo, una por vuelta), slow */
   function belaChat(bx,o){
     var ab=belaAbierto(),k=1;
     bx.innerHTML='<div class="bx-pg"><img src="/img/beauty/bela-tour.webp" width="585" height="6244" alt="" loading="lazy" decoding="async"><i class="tv-top a"></i></div><div class="bx-back"></div>'+
@@ -317,8 +345,8 @@
     function node(msgs,acts,list){C.say(msgs,acts,function(){C.chips(list,user);});}
     function toast(s){tt.textContent=s;tt.classList.add('on');clearTimeout(ttm);ttm=setTimeout(function(){tt.classList.remove('on');},2300);}
     function end(){C.later(function(){tap.classList.remove('on');},700);if(auto)C.later(function(){if(auto){sc++;start();}},o.slow?5600:4400);}
-    function book(){bx.classList.add('s-closed');C.later(function(){bx.classList.add('s-bk');},280);if(o.onBook)o.onBook();end();}
-    function wa(m){wc.textContent=m;bx.classList.add('s-wa');if(o.onWa)o.onWa(m);end();}
+    function book(){bx.classList.add('s-closed');C.later(function(){bx.classList.add('s-bk');},280);end();}
+    function wa(m){wc.textContent=m;bx.classList.add('s-wa');end();}
     bx.querySelector('.bx-bk').addEventListener('click',function(e){user(e);bx.classList.remove('s-bk');setTimeout(function(){bx.classList.remove('s-closed');},260);});
     bx.querySelector('.bx-wa').addEventListener('click',function(e){user(e);bx.classList.remove('s-wa');});
     var inicio=['Volver al inicio',function(){menu(true);},'reset'];
@@ -346,7 +374,7 @@
     function academy(){node(['<p>Estamos preparando un curso online de iniciación a la micropigmentación, gratis para las 100 primeras personas de la lista de espera.</p>','<p>Escríbenos y te apuntamos.</p>'],
       C.acts([btn('Apuntarme por WhatsApp',function(){wa('Hola, me gustaría apuntarme a la lista de espera del curso de Bela Academy.');},1),lnk('Ver Bela Academy',function(){toast('Abre Bela Academy');})]),[inicio]);}
     function escribir(m){node(['<p>Te abrimos WhatsApp con el mensaje empezado: añade tu pregunta y envíalo.</p>',hor()],C.acts([btn('Abrir WhatsApp',function(){wa(m);},1)]),[inicio]);}
-    function start(){C.stop();si=0;log.innerHTML='';opts.innerHTML='';tap.classList.remove('on');bx.classList.remove('s-bk','s-wa','s-closed');if(o.onStart)o.onStart();
+    function start(){C.stop();si=0;log.innerHTML='';opts.innerHTML='';tap.classList.remove('on');bx.classList.remove('s-bk','s-wa','s-closed');
       C.say(['<p>¡Hola! Somos las hermanas de Bela.</p>'],null,function(){menu();});}
     /* El dedo: va al botón del guion y lo pulsa. Solo con el chat a la vista; si lo tocas tú, se aparta */
     function find(l){var b=[].filter.call(bx.querySelectorAll('.bx-o,.bx-btn,.bx-lnk'),function(x){return x.textContent===l;});return b[b.length-1];}
@@ -362,50 +390,39 @@
   }
 
   /* 03 · El chat de Bela en su móvil. Un dedo lo usa solo (una vuelta acaba en su agenda; la otra, en WhatsApp con la duda escrita)
-     hasta que lo tocas tú. A la izquierda, lo que le llega a ella */
+     hasta que lo tocas tú */
   (function(){
     var demo=document.querySelector('.cdemo'),bx=demo&&demo.querySelector('.bx');if(!bx)return;
-    var wain=document.querySelector('.wa-in');
-    function setWa(m){if(!wain)return;if(m===null){wain.innerHTML='<p class="wa-e">Aquí solo llega quien ya ha resuelto sus dudas.</p>';return;}
-      if(m==='ok'){wain.innerHTML='<p class="wa-ok"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg>Ha reservado sola. No ha hecho falta escribirte.</p>';return;}
-      var d=new Date(),p=document.createElement('p');p.className='wa-b';p.textContent=m;var tm=document.createElement('time');tm.textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);p.appendChild(tm);wain.innerHTML='';wain.appendChild(p);}
     var ch=belaChat(bx,{script:[['Ayúdame a elegir','Tengo huecos o me las dibujo','Tengo dudas sobre la micro','¿Y si no me gusta?','Quiero reservar','Reservar micropigmentación'],
-                               ['Tengo dudas','Micropigmentación','Precio y repaso','Consultarlo por WhatsApp']],
-      onBook:function(){setWa('ok');},onWa:setWa});
+                               ['Tengo dudas','Micropigmentación','Precio y repaso','Consultarlo por WhatsApp']]});
     demo.querySelector('.cd-re').addEventListener('click',function(){ch.restart();});
     whileSeen(demo,function(v){ch.vis(v);},{threshold:.25});
   })();
 
-  /* 04 · Reservan y vuelven (ejemplo): elige día y hora en su web y reserva; le llegan la confirmación y el recordatorio y,
-     ya cicatrizada, el aviso del repaso: lo toca y vuelve a reservar. La segunda vuelta es el repaso y acaba en el mantenimiento */
+  /* 04 · Cómo reservan y vuelven (ejemplo): llega una cita desde tu web, otra desde Instagram y una clienta que vuelve al repaso;
+     cada aviso llena su hueco en la agenda. Luego se vacían y vuelta a empezar */
   (function(){
-    var bk=document.querySelector('.bk');if(!bk)return;
-    var tap=bk.querySelector('.bk-tap'),ty=bk.querySelector('.bk-ty'),n3t=bk.querySelector('.bk-n3t'),n3d=bk.querySelector('.bk-n3d'),vis=false,tm=0,st=0,lap=0,
-        LAP=[['Primera sesión','Ya has cicatrizado','Te toca el repaso. Elige día aquí.'],['Repaso','Ha pasado un año','Es momento de tu mantenimiento.']];
-    function setLap(k){lap=k;ty.textContent=LAP[k][0];n3t.textContent=LAP[k][1];n3d.textContent=LAP[k][2];}
-    var seq=[[1,'.d3'],[2,'.t1'],[3,'.bk-go'],[4,null],[5,null],[6,null],[0,'.n3']],dur=[1100,1100,1300,2400,2600,1800,900];
-    function at(sel){if(!sel){tap.classList.remove('on');return;}var e=bk.querySelector(sel),pr=bk.getBoundingClientRect(),r=e.getBoundingClientRect(),tt='translate('+(r.left-pr.left+r.width*.55).toFixed(1)+'px,'+(r.top-pr.top+r.height*.55).toFixed(1)+'px)';
-      tap.style.setProperty('--tt',tt);tap.style.transform=tt;tap.classList.add('on');setTimeout(function(){tap.classList.remove('hit');void tap.offsetWidth;tap.classList.add('hit');},620);}
-    function step(){if(!vis)return;var s=seq[st];at(s[1]);
-      tm=setTimeout(function(){bk.setAttribute('data-s',s[0]);if(!s[0])setLap(1-lap);tm=setTimeout(function(){st=(st+1)%seq.length;step();},dur[st]);},s[1]?820:0);}
-    if(reduce){bk.setAttribute('data-s','3');return;}
-    whileSeen(bk,function(v){vis=v;clearTimeout(tm);if(v)step();},{threshold:.5});
+    var ag=document.querySelector('.ag');if(!ag)return;
+    var T=[].slice.call(ag.querySelectorAll('.ag-t')),E=[ag.querySelector('.n1'),ag.querySelector('.n2'),ag.querySelector('.n3')],vis=false,tm=0,st=0;
+    if(reduce){E.forEach(function(e){e.classList.add('on');});return;}
+    /* [aviso, hueco, espera] */
+    var seq=[[0,-1,1400],[0,0,1700],[-1,-1,700],[1,-1,1300],[1,1,1700],[-1,-1,700],[2,-1,1300],[2,2,1900],[-1,-1,2600],['r',-1,1200]];
+    function step(){if(!vis)return;var s=seq[st];
+      T.forEach(function(t,i){t.classList.toggle('on',i===s[0]);});
+      if(s[1]>=0)E[s[1]].classList.add('on');
+      if(s[0]==='r')E.forEach(function(e){e.classList.remove('on');});
+      tm=setTimeout(function(){st=(st+1)%seq.length;step();},s[2]);}
+    whileSeen(ag,function(v){vis=v;clearTimeout(tm);if(v)step();else T.forEach(function(t){t.classList.remove('on');});},{threshold:.5});
   })();
 
-  /* 05 · El panel (ejemplo): la curva de la semana se dibuja hasta hoy, llegan las fuentes y lo que te dice */
+  /* 05 · Cómo lo mides (ejemplo): al verlo, cuenta las reservas, crecen las barras y aparece lo que te dice */
   (function(){
-    var pn=document.querySelector('.pnl');if(!pn)return;
-    var ln=pn.querySelector('.ln'),ar=pn.querySelector('.ar'),dot=pn.querySelector('.pnl-dot'),
-        V=[30,48,40,58,66,78],P=V.map(function(v){return 84-v*.8;});
-    function cy(x){var i=Math.min(4,Math.floor(x/50)),u=x/50-i,p0=P[Math.max(0,i-1)],p1=P[i],p2=P[i+1],p3=P[Math.min(5,i+2)];
-      return .5*(2*p1+(-p0+p2)*u+(2*p0-5*p1+4*p2-p3)*u*u+(-p0+3*p1-3*p2+p3)*u*u*u);}
-    function draw(q){var e=250*q,d='';for(var x=0;x<=e;x+=2.5)d+=(d?'L':'M')+x.toFixed(1)+' '+cy(x).toFixed(2);var ye=cy(e);d+='L'+e.toFixed(1)+' '+ye.toFixed(2);
-      ln.setAttribute('d',d);ar.setAttribute('d',d+'L'+e.toFixed(1)+' 90L0 90Z');dot.style.left=(e/3).toFixed(2)+'%';dot.style.top=(ye/.9).toFixed(2)+'%';}
-    draw(1);
-    if(reduce||!IO){pn.classList.remove('wait');return;}
-    draw(0);
-    onSee(pn,function(){pn.classList.remove('wait');var t0=performance.now();
-      (function f(){var q=Math.min(1,(performance.now()-t0)/1700);draw(q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2);if(q<1)requestAnimationFrame(f);})();},{rootMargin:'0px 0px -15% 0px',threshold:.4});
+    var wk=document.querySelector('.wk');if(!wk)return;
+    var nb=wk.querySelector('.wk-n b'),to=+nb.textContent;
+    if(reduce||!IO){wk.classList.remove('wait');return;}
+    nb.textContent='0';
+    onSee(wk,function(){wk.classList.remove('wait');var t0=performance.now();
+      (function f(){var q=Math.min(1,(performance.now()-t0)/1100);nb.textContent=Math.round(to*(1-Math.pow(1-q,3)));if(q<1)requestAnimationFrame(f);})();},{rootMargin:'0px 0px -15% 0px',threshold:.4});
   })();
 
   /* Caso Bela: el móvil del medio recorre su web (portada, «Una ceja bien diseñada…», tratamientos deslizando, método)
@@ -457,7 +474,7 @@
 
   /* El mensaje de la valoración, el mismo desde el formulario y desde el chat: dos caminos, mismo fin (WhatsApp o email) */
   var ST=['Acabo de terminar mi formación en micropigmentación','Tengo experiencia, pero la agenda me va a rachas','Tengo un estudio consolidado'],
-      FR=['si no publico, no me reservan','solo me eligen por el precio','contesto WhatsApp todo el día','me piden cita y no la cierran','no sé qué me funciona'],
+      FR=['si no publico, no me reservan','solo me eligen por el precio','contesto WhatsApp todo el día','dependo de una app de reservas','no sé qué me funciona'],
       WAN='34685775581',MAIL='info@silenceclub.es';
   function mensaje(d){
     var fr=d.fr.map(function(i){return FR[i];}),m='Hola, '+(d.n?'soy '+d.n+(d.c?', de '+d.c:'')+'. ':(d.c?'escribo desde '+d.c+'. ':''));
@@ -491,13 +508,13 @@
     build();
   })();
 
-  /* El chat de Silence: el de Bela, con la voz de Jorge. Resuelve las dudas, cuenta qué hacemos con cada freno (con los textos de cada sección)
+  /* El chat de Silence: el de Bela, con la voz de Jorge. Resuelve las dudas, cuenta qué hacemos con cada freno (con el Hoy / Con Silence de cada sección)
      y termina en el mismo mensaje que el formulario. Escritorio: botón flotante; móvil: hoja desde abajo, se abre desde el dock */
   (function(){
     var FAQ=/*FAQ*/[],
         STL=['Recién formada','Con experiencia y agenda irregular','Estudio consolidado'],
-        FRL=['Si no publico, no me reservan','Solo me eligen por el precio','Contesto WhatsApp todo el día','Piden cita y no la cierran','No sé qué me funciona'],
-        PAIN=[].slice.call(document.querySelectorAll('section.pain')).map(function(s){var d=s.querySelector('.do'),g=s.querySelector('.gv');return [s.id,d?d.textContent:'',g?g.textContent:''];}),
+        FRL=['Si no publico, no me reservan','Solo me eligen por el precio','Contesto WhatsApp todo el día','Dependo de una app de reservas','No sé qué me funciona'],
+        PAIN=[].slice.call(document.querySelectorAll('section.pain')).map(function(s){function t(q){var e=s.querySelector(q);return e?e.textContent:'';}return [s.id,t('.vs-a span'),t('.vs-b span'),t('.vs-n')];}),
         ICH='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6c0 3.9-3.6 7-8 7-1.2 0-2.4-.2-3.4-.7L4.2 19.1l1.3-3.5c-.9-1.1-1.5-2.5-1.5-4 0-3.9 3.6-7 8-7s8 3.1 8 7z"/></svg>',
         ISEND='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>',
         DOTS='<svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.1" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M5 .9a4.1 4.1 0 0 1 0 8.2z" fill="currentColor"/></svg>';
@@ -517,8 +534,8 @@
     var inicio=['Volver al inicio',function(){menu(true);},'reset'],quiero=['Quiero mi valoración gratis',val];
     function menu(back){node([back?'<p>¿En qué más te ayudo?</p>':'<p>¿En qué te ayudo?</p>'],null,[quiero,['¿Qué puedes hacer por mi estudio?',function(){frenos();}],['Tengo dudas',function(){dudas();}],['Ver el caso Bela',bela],['Hablar contigo',function(){hablar();}]]);}
     function frenos(again){node([again?'<p>¿Qué más te frena?</p>':'<p>Dime qué te frena más y te cuento qué hacemos.</p>'],null,FRL.map(function(l,i){return [l,function(){freno(i);}];}).concat([inicio]));}
-    function freno(i){var p=PAIN[i]||['','',''];if(picked.indexOf(i)<0)picked.push(i);
-      node(['<p>'+p[1]+'</p>','<p><strong>'+p[2]+'</strong></p>'],p[0]?C.acts([a('Verlo en la página','#'+p[0])]):null,[quiero,['Otro freno',function(){frenos(true);}],inicio]);}
+    function freno(i){var p=PAIN[i]||['','','',''];if(picked.indexOf(i)<0)picked.push(i);
+      node(['<p><strong>Hoy</strong><br>'+p[1]+'</p>','<p><strong>Con Silence</strong><br>'+p[2]+'</p>'].concat(p[3]?['<p>'+p[3]+'</p>']:[]),p[0]?C.acts([a('Verlo en la página','#'+p[0])]):null,[quiero,['Otro freno',function(){frenos(true);}],inicio]);}
     function dudas(again){node([again?'<p>¿Qué más quieres saber?</p>':'<p>Pregunta sin miedo. Estas son las que más me llegan:</p>'],null,FAQ.map(function(f,i){return [f[0],function(){faq(i);}];}).concat([['Otra pregunta',function(){hablar('Hola, Jorge. Tengo una duda sobre lo que haces para estudios de micropigmentación.');}],inicio]));}
     function faq(i){node(FAQ[i][1].map(function(p){return '<p>'+p+'</p>';}),null,[['Otra duda',function(){dudas(true);}],quiero,inicio]);}
     function bela(){node(['<p>Bela Brow Studio es un estudio de cejas de dos hermanas en Valencia. Venían de una agencia que tenía su web, su dominio y su correo.</p>','<p>Hoy todo está a su nombre: una página por tratamiento, su marca, su chat y la reserva desde su web.</p>'],
