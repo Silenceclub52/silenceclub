@@ -26,12 +26,9 @@ Concepto de marca: *"Primero, silencio."* Escuchar antes de proponer. La **líne
 - Rama `main` → producción (`silenceclub.es`). Comando: `npx wrangler deploy`.
 - Cualquier otra rama → versión de prueba automática (`npx wrangler preview`):
   `https://<rama-con-guiones>-silenceclub.floral-snowflake-c31a.workers.dev/`
-- Última rama de trabajo ya en `main`: `claude/admiring-noether-rjf4l7` (= `main`, 4 dic 2026, retoques de `/beauty/`) →
-  https://claude-admiring-noether-rjf4l7-silenceclub.floral-snowflake-c31a.workers.dev/beauty/
-  (Antes: `claude/vibrant-meitner-xnlgbv`, 3 dic 2026, la landing `/beauty/` entera.)
-  **Sin pasar a `main`**: `claude/happy-johnson-9g2oz0` (6 dic 2026, sexta y séptima ronda de `/beauty/`, ver "Landing Beauty"; pendiente de que Jorge la revise) →
+- Última rama de trabajo ya en `main`: `claude/happy-johnson-9g2oz0` (= `main`, 6 dic 2026, sexta y séptima ronda de `/beauty/`) →
   https://claude-happy-johnson-9g2oz0-silenceclub.floral-snowflake-c31a.workers.dev/beauty/
-  Un chat nuevo debe partir de esa rama mientras no esté en `main`. (Antes: `claude/carga-ligera`, 24 oct 2026; la remodelación de octubre 2026 se hizo en `claude/gracious-bohr-x2jrp1`.)
+  (Antes: `claude/admiring-noether-rjf4l7`, 4 dic 2026, retoques de `/beauty/`; `claude/vibrant-meitner-xnlgbv`, 3 dic 2026, la landing `/beauty/` entera; `claude/carga-ligera`, 24 oct 2026; la remodelación de octubre 2026 se hizo en `claude/gracious-bohr-x2jrp1`.)
   Antes de empezar una rama nueva, partir de la última rama de trabajo si aún no está en `main`, no de `main`: así se perdió el menú una vez.
   Ramas antiguas solo de referencia (descartadas o ya dentro de `main`): `claude/happy-knuth-dgcy58`, `claude/nueva-estetica`, `claude/nueva-estetica-contraste`, `claude/intelligent-cannon-dipviu`, `claude/gallant-thompson-hyejgu`.
 - Pasar a `main`: avance rápido (`git push origin <rama>:main`), sin merge ni rebase. Antes, `npx wrangler@4 deploy --dry-run`.
@@ -40,6 +37,7 @@ Concepto de marca: *"Primero, silencio."* Escuchar antes de proponer. La **líne
 - Volver atrás: Cloudflare → silenceclub → Implementaciones → ⋯ → Revertir.
 
 ### Lo último que pasó a `main` (del más reciente al más antiguo)
+00000000. Rama `claude/happy-johnson-9g2oz0` (6 dic 2026, "a main"): sexta y séptima ronda de `/beauty/` (ver los dos "Criterio" de "Landing Beauty"): el ecosistema 360º tras la pausa con los títulos de las piezas; cada pieza en formato Hoy / Con Silence (`.vs`); 01 con conmutador de canales (`.cv`); 04 "Cómo reservan y vuelven" con sistema de reservas propio y la agenda de ejemplo (`.ag`); 05 "Tu semana" (`.wk`); valoración más corta con la ficha "Valoración inicial" y el formulario protagonista con la ceja pelo a pelo; una ceja que se dibuja en el H1; fuera `#dudas` y "Ruido"/"Silencio"; chincheta en Valencia.
 0000000. Rama `claude/admiring-noether-rjf4l7` (4 dic 2026, "a main"): en `/beauty/`, fuera "sin que estés al móvil" del hero y el subrayado de "Céntrate en micropigmentar." se dibuja al verse; fuera la nota "Cuantas más compiten…" de `#captacion`; `#vuelven` pasa a la ficha "Tu clienta" (`.cy`) y `#datos` se cruza (`.r`); sin scroll lateral a 320 px (hero y fichas `.eq`).
 000000. Misma rama (3 dic 2026, "a main"): recupera el pie de `/beauty/` (se borró el `<` de `<footer>` al mover el formulario) con la frase nueva "Negocio digital para estudios de cejas y micropigmentación". La compilación de Cloudflare se quedó colgada (más de 15 min "en curso"; Jorge la canceló) y se relanzó con este commit.
 00000. Misma rama (3 dic 2026, "súbelo a main"): en `/beauty/`, el formulario pasa a la valoración inicial y aparece pregunta a pregunta; fuera la sección de contacto aparte.
@@ -54,7 +52,7 @@ Concepto de marca: *"Primero, silencio."* Escuchar antes de proponer. La **líne
 5. **La remodelación entera** (descrita en "La web"): fuera "Dirección creativa y estratégica", las fases Inicio · Desarrollo · Desenlace, la sección Detalle/retícula y el filtro por sector de Proyectos. Lo de antes está en el historial: commit `e1f9e8a`.
 
 ### Estado (actualizar en cada paso a `main`)
-- `main` = rama `claude/admiring-noether-rjf4l7` (ver `git log`): la home de `claude/carga-ligera` más la landing `/beauty/` con los retoques del 4 dic 2026. Precios "··· €" por definir. Ejemplos del panel de Marchica (Acciones / Aprendizajes) inventados a petición de Jorge.
+- `main` = rama `claude/happy-johnson-9g2oz0` (ver `git log`): la home de `claude/carga-ligera` más la landing `/beauty/` con la séptima ronda (6 dic 2026). Precios "··· €" por definir. Ejemplos del panel de Marchica (Acciones / Aprendizajes) inventados a petición de Jorge. En `/beauty/`, "Tu agenda" y "Tu semana" son ejemplos con su etiqueta; pendiente de que Jorge confirme las cifras de ejemplo y que el sistema de reservas propio ya se puede ofrecer.
 - Comprobación previa (rápida, a petición de Jorge): 7 anchos (320–1440) × claro/oscuro con todos los casos abiertos, sin errores JS, sin scroll horizontal y con todas las imágenes cargadas; ESLint sin variables sin uso; ninguna clase CSS sin uso. No se repitió la simulación de Safari antiguo. (El detector de "elementos fuera de pantalla" marca el panel de la demo de reservas, `.demo .panel`: está oculto a propósito dentro de su marco con `overflow:hidden`.)
 - Los cambios nuevos se hacen en una rama de pruebas y se vuelven a pasar.
 
